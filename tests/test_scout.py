@@ -106,8 +106,15 @@ class SnapshotTests(unittest.TestCase):
             if "library" in path.parts:
                 continue
             for link in re.findall(r'\]\(([^)]+)\)',path.read_text()):
-                if not link.startswith(("https:", "#")):
-                    self.assertTrue((path.parent/link).exists(), f"{path}: {link}")
+                if link.startswith("https:"):
+                    continue
+                relative, _, anchor = link.partition("#")
+                target = path.parent / relative if relative else path
+                self.assertTrue(target.exists(), f"{path}: {link}")
+                if anchor and target.suffix == ".md":
+                    headings = re.findall(r"^#+ (.+)$", target.read_text(), re.MULTILINE)
+                    slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+                    self.assertIn(anchor, slugs, f"{path}: {link}")
         for file in PLUGIN.rglob("*.json"):
             json.loads(file.read_text())
         for file in PLUGIN.rglob("*.py"):

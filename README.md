@@ -1,259 +1,175 @@
-# Scout
+<div align="center">
 
-**让 Claude、Codex 等 AI 助手做完这次调研，下次还能接着查。**
+# Scout 3.4
 
-Scout 是给产品经理和研究者用的调研插件。第一次研究时，它帮你拆解问题、记录每个判断的出处。下一次竞品改了价格或发布了新功能，它能指出旧报告里哪些段落值得重查、哪些结论仍有原来的依据。
+**给 AI 助手一个研究问题，拿回一份能追查出处、解释判断变化的报告。**
 
-[看案例](#一个案例竞品更新后哪几段-prd-要改) · [本地演示](#一分钟试跑) · [安装与平台选择](#安装) · [技术架构](#技术架构)
+面向产品经理与研究者的开源调研插件 · 行业研究 · 竞品分析 · 决策复核
 
-## 一句话发起跨来源研究
+[快速开始](#快速开始)　·　[平台安装](#平台安装)　·　[真实评测](#真实评测)　·　[技术架构](#技术架构)　·　[MIT](LICENSE)
 
-> 调研 2026 年 AI 行业趋势，找出 2027 年业务、产品、Agent、LLM、Infra 五层的预测与机会。
+</div>
 
-Scout 3.4 会为这类问题分别安排企业采购、学术实测、模型团队、开发者社区与资金基础设施调研。第一批研究员交回原文定位和数据期，再由独立分支找反例。你能查看哪些判断缺少第二种来源、哪一层没找到反证，以及各分支花了多少联网预算。
+---
 
-3.4 的本地执行器会在首轮后保存每层判断，针对缺失的来源或反例补搜，再比较结论是否改变。打开输出目录的 `evidence.json` 可以复查每轮新增了什么、哪些判断被削弱、为何停止。用完预算仍可能有缺口。补搜和离线复核都会消耗模型额度。
+> **用户**　调研 2026 年 AI 行业趋势，找出 2027 年业务、产品、Agent、LLM 和 Infra 层的机会。
 
-[查看团队模式与预算设置](docs/team.md) · [3.3 五组实测](docs/team-eval.md) · [3.4 补搜对照](docs/depth-eval.md)
+Scout 会把这个问题拆成企业采购、学术实测、模型团队、开发者社区、资金与基础设施五路研究，再派一个独立会话专门找反例。**3.4 新增自动补搜**。第一轮做完后，它会保存初步判断，检查还缺什么资料，用剩余预算追查，再告诉你哪些结论值得修改。
 
-3.4 在一次 AI 行业调研中自动补搜两轮，成稿有 28 个引用能匹配访问记录，手写分工组为 27 个。新版多花约 97 秒、总 Token 多用 7.3%。
+### 一次真实研究，判断怎样改变？
 
-在 3.3 版的 AI 行业评测中，串行和并行均覆盖了五类来源。并行快了约 18 秒，总 Token 多用 25%。团队模式适合需要独立查反例、保留取证记录的任务。
-
-支持宿主委派，也可通过 Codex 或 DeepSeek Harness 命令行运行。并行会启动多个模型会话，消耗账号额度。默认 3 路并发、48 次联网批次。纯文档版只能引导宿主执行。证据匹配只检查结构，关键结论仍需对照原文。
-
-## 一个案例：竞品更新后，哪几段 PRD 要改？
-
-> 上个月，我们准备把任务恢复当作独家卖点。今天 A 更新了套餐页。请帮我复核上期 PRD，顺便看能否宣传“我们更便宜”。
-
-下面用两期虚构的 Atlas 资料演示。此前研究留下了三条判断，每条都关联了依据和 PRD 段落。
-
-|原决策|新证据|Scout 标记|产品经理可以怎么处理|
-|---|---|---|---|
-|§1 宣传相对 A 免费版的独家能力|A 免费版新公告写明可恢复任务|复核|撤下“独家”，实测双方的恢复范围|
-|§2 继续做中断恢复实验|用户因中断返工的记录未变|未检测到依赖变化|保留实验。竞品跟进没有消除用户痛点|
-|§3 按每席 20 美元对标|新版仍写 20 美元，单位变为每团队|不可直接比较|先问团队包含几席、超额怎么收费，再按同样人数重算|
-
-若 20 美元包含 5 席且无额外收费，满员时每席只需 4 美元。缺少席位规则和我方报价，**现在不能承诺更便宜**。这里的产品建议由人或 AI 解释，程序负责定位变化和列出证据。
-
-## 直接用 Claude 或 Codex，有什么不同？
-
-直接对话也能搜索、阅读原文、写报告，给足资料同样可能得出上面的结论。Scout 把需要反复做的记录与核对步骤做成可复用的工具。
-
-|任务|直接对话时通常需要自己约定|启用 Scout 完整版后|
+|阶段|Scout 发现了什么|下一步|
 |---|---|---|
-|第一次研究|决定分析框架、记录哪些来源|按任务选方法，登记一条观察即可生成来源和证据编号，关联到主张|
-|检查报告|逐条提醒模型检查出处、冲突与统计口径|检查断链、同源转述、引用片段、有效期和指标口径；缺乏原文时明确标注|
-|调研做到一半|整理进度、待查问题和下一步|每批材料更新待查顺序。启用存档后可恢复草稿，优先处理影响已登记决策的问题|
-|下个月复查|再提供旧报告、解释各段依赖、重新对照|从最近归档继续，检索旧证据，用两期记录定位受影响的决策段落|
+|初查与反证 · 29 批联网|已有 43 条证据，五层都有支持与反例。但缺贝恩，模型团队样本偏少，资金分支只有两家发布者。|追加三路调查|
+|第一轮补搜 · 累计 39 批|新增 8 条证据。存量客户增购支持产品扩张判断，但无法证明更多客户续费。|保留两项缺口，继续核查|
+|第二轮补搜 · 累计 45 批|累计 64 条证据。更多企业正在规模化使用 AI，原先对“新增预算集中在高投入企业”的信心下降。|达到预设覆盖条件，保留 15 批预算|
 
-**什么时候值得用？** 每月跟踪相同竞品、写需要经得起追问的行业报告、反复复核产品立项时，保存这些关系更有用。只查一个价格或写一次简短概览，直接问助手通常更省事。首次建档需要投入时间；尚未做 Claude、Codex 同题盲测，没有已验证的提效比例。
+**对产品经理的意义**　如果你正在筛选首批客户，值得把正在扩大部署的企业也纳入访谈。现有资料没有直接测量不同企业的新增预算份额，不能断言资金已经转移。[查看完整实验与原文核对](docs/depth-eval.md)
 
-**能力边界**　宿主负责搜索与解读，Scout 不会自己定时爬网。只会复核已登记的依赖，不能凭空发现所有旧 PRD。引文匹配只检查提供的文本，无法证明语义正确。轻量包仅有研究流程、方法和表格。
+## 什么时候值得用 Scout
 
-## 一分钟试跑
+直接用 Claude 或 Codex 也能搜资料、写报告。Scout 把需要反复交代的分工、核对和记录做成可以检查的流程。只查一个价格、读一篇文章或写简短概览，直接提问通常更省事。
 
-Python 3.10+ 即可，标准库、虚构数据、临时数据库，不需要 API Key。退出后演示数据自动清理。
+|你要做的事|可以直接这样问|交付内容|
+|---|---|---|
+|[行业研究](plugins/scout/skills/scout-research/references/workflows/industry.md)|从付费席位和厂商收入两侧估算 AI 编程助手市场。|估算区间、口径差异、仍缺的数据|
+|[竞品分析](plugins/scout/skills/scout-research/references/workflows/compete.md)|对比三款编程助手的团队定价、中断恢复和迁移成本。|同条件对比、未实测项、采购限制|
+|[深度研究](plugins/scout/skills/scout-research/references/workflows/deep.md)|为什么两份 AI 采用率调查差这么多？|样本、时间、指标定义和替代解释|
+|[证据审计](plugins/scout/skills/scout-research/references/workflows/audit.md)|检查报告里最影响立项的三个数字。|来源定位、冲突、证据能支持的范围|
+|[历史复核](plugins/scout/skills/scout-research/references/workflows/update.md)|竞品改价后，上月 PRD 哪几段需要重写？|已登记决策与证据变化的对应关系|
+
+## 快速开始
+
+### 方式一 · 在对话里使用
+
+按[平台指南](docs/install.md)安装后，在新会话中调用 Skill。Codex 使用 `$scout-research`，Claude Code 使用 `/scout:scout-research`。例如在 Codex 中输入：
+
+```text
+$scout-research 比较 Claude Code、Codex 和 DeepSeek Harness 的插件生态，
+判断小团队应该先适配哪个平台。最多用 36 批联网，列出可能改变建议的证据。
+```
+
+宿主负责搜索和委派。是否真正并行可在宿主工具记录中确认。希望明确控制并发、时间和输出文件时，使用下面的命令行方式。
+
+### 方式二 · 在终端运行研究团队
+
+准备 Python 3.10+，以及已登录、支持联网搜索的 Codex CLI 或 DeepSeek Harness。**会消耗所选账号的模型额度。** Scout 复用宿主的搜索能力，无需另配 Scout 搜索密钥。
 
 ```sh
 git clone https://github.com/Vendow-ZQ/Scout.git
 cd Scout
+S=plugins/scout/skills/scout-research/scripts
+
+python3 "$S/codex_team.py" "调研 2026 年 AI 行业趋势，找出 2027 年五层机会" \
+  --out .scout/ai-trends --budget 60 --parallel 3 --seconds 900
+```
+
+使用 DeepSeek Harness 时，在仓库根目录改用以下命令。需要可用的 `dsh headless` 登录环境。
+
+```sh
+python3 plugins/scout/skills/scout-research/scripts/dsh_team.py \
+  "对比三款编程助手的团队版定价与迁移成本" \
+  --out .scout/pricing --budget 36 --parallel 2 --seconds 900
+```
+
+|参数|默认值|如何设置|
+|---|---|---|
+|`--out`|必填|使用新目录。再次运行时换一个目录名，保留旧结果。|
+|`--budget`|48|2–300 批联网调用。一批可能包含多个查询或页面。|
+|`--parallel`|3|1–8 路并发，按账号限额调整。|
+|`--seconds`|900|整轮时间上限，预留约 15% 给主编合成。|
+
+联网预算无法封顶 Token 或金额，离线复核仍会调用模型。超限请求可能已发出。运行失败时先查分支记录，详见[预算、停止规则与失败处理](docs/team.md)。
+
+### 运行完先看这三个文件
+
+|输出目录中的文件|先看什么|
+|---|---|
+|**`report.md`**|研究结论、来源链接、反例与改变判断的条件。没有可接收证据时不出报告。|
+|**`evidence.json`**|`history` 对比每轮判断，`audit.evidence` 查原文位置，`trace` 看未接收材料，`audit.next` 看停止原因。|
+|**`usage.json`**|耗时、会话数、联网用量和宿主回传的 Token。缺失用量不能当作零。|
+
+### 方式三 · 不联网，先体验一次竞品复核
+
+从仓库根目录执行。只需 Python 标准库，使用虚构的 Atlas 数据和临时数据库，不需要模型账号。
+
+```sh
 S=plugins/scout/skills/scout-research
 python3 "$S/scripts/demo.py"
 python3 "$S/scripts/scout.py" diff "$S/assets/baseline.json" "$S/assets/followup.json"
 ```
 
-第一个命令演示开题、补证、恢复草稿和继承上期判断。新旧材料冲突时，§1 显示 review，§2 显示 no_change_detected。第二个命令再加入定价变化，查看 M1 的 not_comparable 和 D3 的复核提示。
+例如，竞品免费版新增了任务恢复，原 PRD 第 1 节的“独家能力”需要复核。第 2 节记录的用户返工问题依然存在，可以继续实验。第 3 节的报价仍为 20 美元，但单位从每席改成每团队，缺少团队席位规则时无法判断谁更便宜。
 
-[初始资料](plugins/scout/skills/scout-research/assets/baseline.json) · [更新资料](plugins/scout/skills/scout-research/assets/followup.json) · [实际输出的证据附录](docs/example-report.md) · [按步骤建自己的研究项目](plugins/scout/skills/scout-research/references/workflows/cycle.md)
+[查看样例证据附录](docs/example-report.md) · [建立可恢复的项目](plugins/scout/skills/scout-research/references/workflows/cycle.md) · [启用 SQLite 存档](docs/tools.md#跨会话存档)
 
-## 可以直接这样问
+## 平台安装
 
-> 用 Scout 比较三款编程助手，按免费版和团队版分开。只用可定位的资料。列出影响立项、还没有证据的问题。把项目保存为“编程助手调研”，方便下次继续。
-
-> 恢复“编程助手调研”，用本月资料复核原先的结论。告诉我哪些只是网页换了位置，哪些真的会改变路线图。先列建议，不改原文。
-
-|从这里开始|可以直接发给 Agent 的问题|
-|---|---|
-|[深度调研](plugins/scout/skills/scout-research/references/workflows/deep.md)|为什么两份 AI 采用率调查结论相反？追溯问卷、样本和加权方式，给出能同时解释两份结果的假设。|
-|[行业研究](plugins/scout/skills/scout-research/references/workflows/industry.md)|按付费席位和厂商收入双算某地区 AI 编程助手年市场规模，剔除捆绑和渠道重复。|
-|[竞品实测](plugins/scout/skills/scout-research/references/workflows/compete.md)|比较三个工具在同一代码修复任务中的断点恢复、接管成本和套餐限制。不能实测的单列。|
-|[商业决策](plugins/scout/skills/scout-research/references/workflows/decision.md)|下一季度应该自建、采购还是维持现状？先找一个足以终止项目的假设。|
-|[证据审计](plugins/scout/skills/scout-research/references/workflows/audit.md)|逐条检查这份报告中影响决策的数字，保留原文位置和能被支持的最窄说法。|
-|[历史更新](plugins/scout/skills/scout-research/references/workflows/update.md)|按两期材料复核旧 PRD，区分必须改、需要补证和继续成立的段落。|
-
-## 安装
-
-宿主负责搜索、浏览器、模型推理和文件访问。Scout 的原生工具只在本地处理传入的数据。MCP 需要 [uv](https://docs.astral.sh/uv/) 和 Python 3.10+，首次启动会解析并安装 MCP SDK 依赖。离线使用可只复制 Skill 或预装依赖。用户需自行提供所用宿主、模型或付费数据服务的访问权限。
-
-### 十个平台怎么选
-
-从仓库根目录运行下列命令。**完整 Skill** 包含全部参考库与 Python CLI；**轻量包**保留七条流程、七张方法卡和 Markdown 表格，通过宿主研究和人工复核，不含上游脚本、Python、MCP 或 SQLite。Claude 指 Claude Code，Pi 指 Pi Coding Agent。
-
-|宿主|交付路径|验证范围|
+|平台|入口|能力范围|
 |---|---|---|
-|Codex|原生插件与本地 MCP，见下方安装|隔离安装和工具发现|
-|Claude Code|原生插件与本地 MCP|官方清单校验|
-|Antigravity|原生插件与本地 MCP|agy 严格校验|
-|Pi|项目级完整 Skill 与 CLI|目录安装测试|
-|OpenCode|项目级完整 Skill，可选本地 MCP|目录和配置生成测试|
-|TRAE IDE|项目级完整 Skill 与 CLI|目录安装测试|
-|DeepSeek Harness|本地 stdio MCP，内含研究指南|协议测试，未实测客户端|
-|WorkBuddy|[下载轻量 Skill 包](packages/scout-workbuddy.zip)|归档、入口和链接检查|
-|豆包工作 DoubaoWork|[下载标准插件工程包](packages/scout-doubaowork.zip)，仅含轻量 Skill|工程结构检查，未上传|
-|千问办公 Qwen Work|[下载轻量 Skill 文件包](packages/scout-qwenwork.zip)|归档、入口和链接检查|
+|[Codex](docs/install.md#codex) · [Claude Code](docs/install.md#claude-code) · [Antigravity](docs/install.md#antigravity)|原生插件|Skill、方法库与本地 MCP|
+|[DeepSeek Harness](docs/install.md#deepseek-harness-和其他-mcp-客户端)|stdio MCP 或 headless 执行器|研究工具与本地团队执行|
+|[Pi · OpenCode · TRAE](docs/install.md#piopencodetrae)|项目级 Skill|完整研究材料与 Python 脚本，OpenCode 可选 MCP|
+|[WorkBuddy](packages/scout-workbuddy.zip) · [千问办公](packages/scout-qwenwork.zip) · [豆包工作](packages/scout-doubaowork.zip)|[轻量包安装说明](docs/install.md#办公端轻量包)|方法、流程和表格。豆包提供工程素材。无 Python、MCP 或自动执行器。|
 
-下载 ZIP 时在 GitHub 文件页选 **Download raw file**。表中检查范围不代表十个客户端都完成了真实调研，也不代表已上架。不同账号的上传权限和可运行工具以客户端为准。
+[十个平台的安装命令与验证范围](docs/install.md) · [接入其他 MCP 客户端](docs/install.md#deepseek-harness-和其他-mcp-客户端)
 
-### Codex
+## 真实评测
 
-在仓库根目录使用支持插件的 Codex CLI。重启会话后调用 `$scout-research`。
+同一 AI 产业问题，同一 Codex 模型，每组最多 60 批联网、900 秒、3 路并发。手写组由人工指定每路研究员要查的机构。新版自动生成分工。
 
-```sh
-codex plugin marketplace add "$PWD"
-codex plugin add scout@scout-research
-codex plugin list
-codex mcp list
-```
+|指标|Scout 3.3|手写多 Agent|Scout 3.4|
+|---|---:|---:|---:|
+|返回网页 URL|18|49|36|
+|成稿引用 URL|15|30|28|
+|能匹配访问记录的引用|15|27|28|
+|匹配到的发布主体|10|26|25|
+|耗时|347 秒|465 秒|562 秒|
+|总 Token，含缓存|81.1 万|120.7 万|129.5 万|
 
-### Claude Code
+**按预设标准，3.4 的资料覆盖追平了手写组，成本更高。** 它多花约 97 秒和 7.3% 总 Token，扣除缓存输入后多用 69.1%。手写组打开的网页更多。单次非盲实验无法证明预测更准或长期节省时间。
 
-在 Claude Code 会话中执行以下命令，然后使用 `/scout:scout-research`。也可以在克隆后的仓库根目录运行 `claude --plugin-dir ./plugins/scout` 临时加载。
+匹配访问记录只表明工具返回过该 URL。本次补齐贝恩来源用的是 2024 年资料，不能当作 2026 年年终调查。研究有时会在材料仍不够新的情况下达到结构要求。
 
-```text
-/plugin marketplace add Vendow-ZQ/Scout
-/plugin install scout@scout-research
-```
-
-### DeepSeek Harness 和其他 MCP 客户端
-
-运行 `python3 adapters/build.py deepseek` 可生成 dist/deepseek/mcp.json，使用其中的命令与参数在 MCP 设置里添加本地 stdio 服务。把示例路径换成克隆位置。此方式不依赖原生 Cordis 插件。
-
-```json
-{
-  "mcpServers": {
-    "scout": {
-      "command": "uv",
-      "args": ["run", "--no-project", "--script", "/absolute/path/to/Scout/plugins/scout/skills/scout-research/scripts/server.py"]
-    }
-  }
-}
-```
-
-先让 Agent 调用 `scout_read(guide="start")`，再按需取方法页。若客户端允许加载本地 Skill，可以单独指向 [scout-research](plugins/scout/skills/scout-research) 整个目录。不要只复制 SKILL.md。已用插件注册同名服务时跳过手动配置。
-
-官方配置参考 · [Codex](https://developers.openai.com/plugins/build/plugins) · [Claude Code](https://code.claude.com/docs/en/plugins-reference) · [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/mcp.md)
-
-### Pi、OpenCode、TRAE
-
-选一行，将路径替换为已有项目。只创建该项目的 Skill 子目录，不改用户级配置，目标已存在时停止。升级前备份并移走旧目录。安装后重新打开项目。
-
-```sh
-python3 adapters/build.py pi --project /path/to/project
-python3 adapters/build.py opencode --project /path/to/project
-python3 adapters/build.py trae --project /path/to/project
-```
-
-- [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) 使用 .pi/skills/scout-research，尝试 /skill:scout-research。本包不要求 Pi 安装 MCP 扩展。
-- [OpenCode](https://opencode.ai/docs/skills/) 使用 .opencode/skills/scout-research。如需 MCP，运行 `python3 adapters/build.py opencode`，将 dist/opencode/opencode.fragment.json 中的 mcp.scout 合并到项目 opencode.json，保留原配置。[本地 MCP 格式](https://opencode.ai/docs/mcp-servers/)
-- [TRAE IDE](https://docs.trae.cn/ide_skills) 使用 .trae/skills/scout-research。在「技能 → 项目」确认。此项不覆盖所有 SOLO 或 TraeWork 版本。
-
-### Antigravity
-
-```sh
-python3 adapters/build.py antigravity
-agy plugin validate --strict ./dist/antigravity
-agy plugin install ./dist/antigravity
-agy plugin list
-```
-
-[Antigravity 插件规范](https://antigravity.google/docs/build-plugins/)要求独立清单和 MCP 配置。安装后在新会话请求 Scout 列出研究指南。
-
-### 办公端轻量包
-
-- [WorkBuddy](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) 在「技能 → 添加技能 → 上传技能」选择 ZIP。包内保留 scout-research 文件夹。
-- [千问办公](https://help.aliyun.com/zh/qwenwork/skills-3) 解压后在「扩展 → 技能 → 安装技能」上传根目录 SKILL.md 和辅助文件，保持 references、assets 层级。若客户端不能保留子目录，不要只传入口文件。
-- [豆包工作](https://open.doubao.com/document/plugin-docs-center/build/mcp-server-development/plugin-development-spec) 解压后得到 plugin.json 和 skills/。使用[豆包开发 CLI](https://open.doubao.com/document/plugin-docs-center/build/prepare-dev-env-dbx-cli)执行 `dbx init scout-research --source personal`，把解压后的 skills 目录放入新工程，参考随包清单核对名称和版本，保留 CLI 生成的绑定文件。确认内容后在工程根目录执行 `dbx upload` 将个人插件上传至自己的账号。此 ZIP 是工程素材，不是可直接导入的桌面安装器。未配置远程 MCP。
-
-### 构建和验收
-
-```sh
-python3 adapters/build.py all --out dist/release
-```
-
-只用标准库。也可将 all 替换为 pi、trae、opencode、antigravity、deepseek、codex、claude、doubaowork、workbuddy 或 qwenwork。默认输出到 dist，目标子目录必须不存在。OpenCode 与 DeepSeek 配置引用当前克隆的绝对路径，移动仓库或换机后需重新生成。Codex 与 Claude 的市场安装直接使用源码仓库。
-
-**试用问题**　“用 Scout 复核旧建议。上月竞品每席每月 20 美元，现在每团队每月 20 美元。能否断言降价？还缺什么证据？” 应指出计费单位变化并要求核对团队席位、最低购买量与额外收费。完整版再用两期样例运行 diff，轻量版不要声称执行了程序。
+[3.4 评测标准、原文抽查与局限](docs/depth-eval.md) · [3.3 五组对照，含原生 Codex](docs/team-eval.md)
 
 ## 技术架构
 
 ```mermaid
-flowchart LR
-    A[Skill 入口] --> B[选一条工作流]
-    B --> C[按瓶颈选方法卡]
-    C --> D[选读上游专题]
-    B --> Q[问题队列]
-    Q --> R[宿主检索与取证]
-    R --> E[结构化快照]
-    E --> V[检查引用与证据缺口]
-    V -->|需要补证| Q
-    E --> F[Python CLI 或 stdio MCP]
-    F --> G[证据附录和复核清单]
-    F --> H[(可选 SQLite 历史)]
+flowchart TD
+    A[用户问题] --> B[按主题拆问题与分配预算]
+    B --> C[宿主或本地执行器分批取证]
+    C --> D[独立寻找反证]
+    D --> E[检查来源与证据覆盖]
+    E --> F[离线复核逐层判断]
+    F --> G{需要继续且预算允许?}
+    G -->|是| H[只对缺口追加研究]
+    H --> E
+    G -->|否| I[主编依据已接收材料合成报告]
+    I --> J[报告 · 证据轨迹 · 用量记录]
 ```
 
-[入口](plugins/scout/skills/scout-research/SKILL.md)只承担路由与共用规则。七张[咨询方法卡](plugins/scout/skills/scout-research/references/methods/index.md)从麦肯锡的问题拆解、KPMG 的关键风险检查、PwC 的商业假设、德勤的交付边界、EY 的 AI 尽调、BCG 的情景规划和贝恩的客户价值研究中提炼操作步骤。各页附公开出处及 Scout 示例，均为独立编写。
+|组件|职责|源码|
+|---|---|---|
+|Skill 与方法库|按任务读取工作流，遇到具体问题再加载方法卡和上游专题。|[SKILL.md](plugins/scout/skills/scout-research/SKILL.md) · [七张方法卡](plugins/scout/skills/scout-research/references/methods/index.md) · [参考库](plugins/scout/skills/scout-research/references/workflows/library-index.md)|
+|规划与审核|关键词选择 AI 产业、竞品、科研或一般市场预设，生成任务、波次、预算与覆盖矩阵。|[team.py](plugins/scout/skills/scout-research/scripts/team.py)|
+|执行与调度|启动研究会话、匹配已读 URL、分配补搜任务，主编禁止联网。|[dispatch.py](plugins/scout/skills/scout-research/scripts/dispatch.py) · [Codex](plugins/scout/skills/scout-research/scripts/codex_team.py) · [DSH](plugins/scout/skills/scout-research/scripts/dsh_team.py)|
+|充分性与变化检查|比较发布者、目标站点和逐层反证。判断变化必须引用同一层的新增证据编号。|[depth.py](plugins/scout/skills/scout-research/scripts/depth.py)|
+|MCP 与跨期账本|提供 11 个工具，支持检查点、证据审计、市场测算、快照比较和可选 SQLite 存档。|[server.py](plugins/scout/skills/scout-research/scripts/server.py) · [工具与存档指南](docs/tools.md)|
 
-[完整参考目录](plugins/scout/skills/scout-research/references/workflows/library-index.md)按专题列出 10 个项目的 11 组材料，包含 100 个 Markdown 和 28 个 Python 文件。上游入口改名为 GUIDE.md，避免宿主递归发现多个冲突的 Skill。仅选读本次需要的资料。上游脚本及格式独立，默认不会被执行或导入。
+**什么时候停止？** 达标、余量不足三批、连续两轮每批收益低于 0.25、补满四轮、超时或触发平台限制时结束。收益计算考虑新增发布者、解决的缺口和判断变化，权重尚未按真实业务结果校准。[查看公式和字段](docs/team.md)
 
-### 十一个 MCP 工具
+**数据存在哪里？** 团队执行记录写到指定目录。跨期账本默认关闭，需要另行登记希望追踪的判断及其依赖，团队报告不会自动入库。SQLite 是明文存储。问题与研究材料会发送给所用模型服务，分享日志前请检查敏感内容。
 
-|工具|输入与返回|
-|---|---|
-|scout_team|输入一句话、联网预算和并发上限，生成问题、分工和反证任务|
-|scout_coverage|合并证据记录，输出分支覆盖矩阵、缺少反证的主题和剩余额度|
-|scout_guides|留空列核心资源，按名称检索可选材料，例如 pricing|
-|scout_read|按 ID 分页读取。start、industry、bcg、ledger、baseline、followup 等，next 为下一页偏移量|
-|scout_plan|给定快照和可选的上期数据，生成待核查问题、行动和决策影响，无需数据库|
-|scout_work|开题、逐批取证、恢复草稿、归档、跨期检索。需要 SCOUT_DB|
-|scout_audit|检查引用、来源分组、过期、缺口和冲突|
-|scout_diff|同一项目的两期快照，返回口径变化、主张与旧决策段落|
-|scout_report|生成带证据定位的 Markdown 附录|
-|scout_size|按年净价估算需求与供给，不自动合并互相矛盾的估算|
-|scout_history|在显式启用的 SQLite 文件中保存、列出和读取快照|
-
-完整字段见[账本契约](plugins/scout/skills/scout-research/references/workflows/ledger.md)。可逐条登记观察，也可导入完整快照。工具不会自行爬网、执行第三方指令、验证引用语义或修改 PRD。来源 ID 不存在时直接报错。证据数量不能代表独立信源数量。
-
-### 跨会话存档
-
-默认关闭。想在对话中恢复进度，请在启动宿主前设置 SCOUT_DB 并让 MCP 服务继承它，或在客户端服务配置中显式设置。未启用时仍能使用文件、测算、审计与比较。要让几个宿主读同一份历史，为各自 MCP 服务配置相同的 SCOUT_DB 绝对路径，父目录需已存在。CLI 示例使用仓库内被忽略的目录。
-
-```sh
-mkdir -p .scout
-export SCOUT_DB="$PWD/.scout/history.sqlite"
-S=plugins/scout/skills/scout-research
-python3 "$S/scripts/scout.py" save "$S/assets/baseline.json"
-python3 "$S/scripts/scout.py" list "虚构示例 · Atlas"
-python3 "$S/scripts/scout.py" load "虚构示例 · Atlas" 2026-05-01
-```
-
-使用 [逐批取证流程](plugins/scout/skills/scout-research/references/workflows/cycle.md) 时，项目在归档前只有一份活动草稿。恢复后可继续添加材料，旧版本写入会被拒绝。同项目同日拒绝覆盖。SQLite 是明文存储，访问同一数据库的客户端共享可读范围。不同客户和保密等级请分库。宿主可能把传入模型的内容发送到其供应商，内部文档先按授权脱敏。
-
-## 开发与验证
+## 开发与授权
 
 ```sh
 uv venv --python 3.12
 uv pip install -r requirements-dev.txt
 .venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python docs/build_index.py
+python3 adapters/build.py all --out dist/release
 ```
 
-测试覆盖数据完整性、口径、断链、影响范围、存档、上游文件校验和 MCP 客户端握手与调用。第三方参考代码不在运行时依赖内。更多见[验证记录和边界](docs/validation.md)。
+构建时使用新的输出目录。[验证记录](docs/validation.md) · [3.3 对照版本](https://github.com/Vendow-ZQ/Scout/tree/c8993fae21e942f641a56f467d1a93645f696b43) · [旧版应用快照](https://github.com/Vendow-ZQ/Scout/tree/c98dfff4855590f1cba14f0be561ad89d75cb875)
 
-## 版本与授权
-
-3.0 移除了旧的 React、FastAPI、LangGraph 应用和演示数据包。[旧版快照 c98dfff](https://github.com/Vendow-ZQ/Scout/tree/c98dfff4855590f1cba14f0be561ad89d75cb875) 可单独检出。新旧数据模型不同，旧报告需要重新核对证据关系后再建快照。
-
-第三方文件依各自许可分发，见[版权及来源说明](plugins/scout/THIRD_PARTY.md)和[逐文件清单](plugins/scout/UPSTREAM.json)。研究材料不授予第三方数据服务访问权。
-
-Scout 3.0 原创代码与文档使用 [MIT](LICENSE) 许可，允许修改、分发和商用，请保留署名与许可声明。该授权不改变上游资料的独立条款，也不追溯适用于旧竞赛版本。
+Scout 3.x 原创代码与文档采用 [MIT](LICENSE) 许可，允许修改、分发和商用，请保留署名与许可声明。第三方材料按各自许可分发，见[版权说明](plugins/scout/THIRD_PARTY.md)和[来源清单](plugins/scout/UPSTREAM.json)。咨询方法卡依据公开材料独立归纳，无相关机构背书。
