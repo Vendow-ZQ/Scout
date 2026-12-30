@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "scout",
+  "displayName": "Scout Research",
+  "version": "3.1.0",
+  "description": "Research markets and competitors, audit evidence and revisit prior decisions.",
+  "suggestedPrompts": ["Review my previous product decision against the latest evidence."]
+}
