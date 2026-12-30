@@ -31,6 +31,11 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(plan.structuredContent["profile"],"ai")
                 audit = await call("scout_coverage",question="AI 行业趋势",budget=12,records=[],spent=12)
                 self.assertEqual(audit.structuredContent["next"],"stop")
+                sample = dict(axis="业务",branch="buyers",claim="投入增",url="https://a.example",origin="A",period="2026",locator="p1",stance="support")
+                checkpoint = await call("scout_coverage",question="AI 行业趋势",records=[sample],spent=6)
+                self.assertIn("review_prompt",checkpoint.structuredContent)
+                follow = await call("scout_coverage",question="AI 行业趋势",records=[sample,dict(sample,claim="利润降",origin="B",url="https://b.example")],spent=10,prior_spent=6,prior_rows=1,round_index=1,prior_claims={"业务":"扩张"},assessment="业务|分化|weakened|2|利润降")
+                self.assertEqual(follow.structuredContent["gain"]["changed"],["业务"])
                 await call("scout_guides", search="industry")
                 self.assertTrue((await session.call_tool("scout_read",{"guide":"../secret"})).isError)
                 a,b = [json.loads((ROOT/"assets"/f"{key}.json").read_text()) for key in ("baseline","followup")]

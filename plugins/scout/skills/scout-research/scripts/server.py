@@ -141,15 +141,59 @@ def scout_coverage(
     spent: int,
     budget: int = 48,
     profile: str = "auto",
+    prior_rows: int = 0,
+    prior_spent: int = 0,
+    round_index: int = 0,
+    low_streak: int = 0,
+    prior_claims: dict[str, str] | None = None,
+    assessment: str = "",
 ) -> dict[str, object]:
     """Review team evidence. Each record needs branch, axis, claim, url, locator, period,
     origin (original publisher), stance (support/counter). Use same question, profile and budget.
-    Counts reported sources, not semantic truth. Do not exceed remaining calls."""
-    return team.review(
-        team.plan(question, budget, profile=profile),
-        [r.model_dump() for r in records],
-        spent,
+    Submit accepted rows in append order, prior row count, spend, low streak and prior axis->claim map.
+    Follow review_prompt offline and resubmit assessment with same inputs before advancing the round.
+    Measures reported sources, not semantic truth."""
+    from depth import assess, decide, gain, judge_prompt, judgments
+
+    schedule = team.plan(question, budget, profile=profile)
+    audit = team.review(schedule, [r.model_dump() for r in records], spent)
+    rows = audit["evidence"]
+    if not (
+        0 <= prior_rows <= len(rows)
+        and 0 <= prior_spent <= spent
+        and 0 <= round_index <= 4
+        and 0 <= low_streak <= round_index
+    ):
+        raise ValueError("Invalid previous checkpoint")
+    previous = {
+        k: {"claim": v}
+        for k, v in (prior_claims or {}).items()
+        if k in schedule["axes"] and v.strip()
+    }
+    changes = judgments(assessment, schedule["axes"], rows, prior_rows, previous)
+    missing = sorted(set(schedule["axes"]) - changes.keys())
+    gaps = assess(schedule, audit)
+    if rows and missing:
+        gaps.setdefault("challenge", []).append("无法复核 " + " ".join(missing))
+    if round_index:
+        old = team.review(schedule, rows[:prior_rows], prior_spent)
+        delta = gain(old, audit, changes, spent - prior_spent)
+        audit["gain"] = delta
+        low_streak = low_streak + 1 if delta["per_call"] < 0.25 else 0
+    stop = decide(gaps, audit["remaining"], low_streak, round_index)
+    audit.update(
+        depth=gaps,
+        judgments=changes,
+        low_streak=low_streak,
+        stop_reason=stop,
+        sufficient=stop == "coverage_met" and not schedule["deferred"],
+        next="target missing evidence" if stop == "search" else "stop",
     )
+    if rows and missing:
+        audit["review_prompt"] = judge_prompt(schedule, rows, prior_rows, previous)
+        if not assessment and audit["remaining"] > 0:
+            audit["next"] = "review offline"
+    return audit
 
 
 if __name__ == "__main__":

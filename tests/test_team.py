@@ -62,6 +62,8 @@ class TeamTest(unittest.TestCase):
             if name in ("buyers", "science", "labs"):
                 gate.wait()
             order.append(name)
+            if name.startswith(("review_", "follow_")):
+                return dict(calls=0)
             if name == "users":
                 raise TimeoutError()
             if name == "challenge":
@@ -73,7 +75,8 @@ class TeamTest(unittest.TestCase):
             )
 
         result = execute(plan("AI"), run)
-        self.assertEqual(order[-1], "challenge")
+        self.assertEqual(order[5:7], ["challenge", "review_0"])
+        self.assertEqual(result["audit"]["next"], "low_gain")
         self.assertEqual(result["audit"]["missing"], ["users"])
         self.assertEqual(len(result["audit"]["evidence"]), 5)
 
@@ -84,7 +87,7 @@ class TeamTest(unittest.TestCase):
         schedule = plan("AI", 10, 1)
         self.assertFalse(execute(schedule, run, 0)["trace"])
         self.assertEqual(
-            [r["id"] for r in execute(schedule, run)["trace"]],
+            [r["id"] for r in execute(schedule, run)["trace"] if not r["id"].startswith("follow_")],
             [r["id"] for r in schedule["tasks"]],
         )
 

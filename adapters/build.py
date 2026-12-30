@@ -45,7 +45,7 @@ def lite(host):
 先写结论、证据及最强反例。人工复算口径与变化，不声称运行了程序或保存了历史。
 """
             if host == "workbuddy":
-                content = content.replace("description:", 'display_name: Scout 研究助手\nversion: 3.3.0\ndescription:', 1)
+                content = content.replace("description:", 'display_name: Scout 研究助手\nversion: 3.4.0\ndescription:', 1)
         content = re.sub(r'\[([^\]]+)\]\(\.\./library/[^)]+\)', r'\1', content)
         content = content.replace("用 scout_size 或[测算输入](../../assets/size.json)算差额", "手算两侧差额")
         content = content.replace("按[账本契约](ledger.md)运行 diff", "按[账本契约](ledger.md)逐行比较")
