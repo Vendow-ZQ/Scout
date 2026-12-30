@@ -1,0 +1,20 @@
+{
+  "name": "scout",
+  "version": "3.0.0",
+  "description": "Competitive intelligence, research verification and decision review.",
+  "mcpServers": {
+    "scout": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-project",
+        "--script",
+        "${CLAUDE_PLUGIN_ROOT}/skills/scout-research/scripts/server.py"
+      ]
+    }
+  },
+  "author": {
+    "name": "Vendow-ZQ"
+  },
+  "license": "MIT"
+}

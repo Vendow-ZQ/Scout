@@ -1,0 +1,16 @@
+{
+  "name": "scout",
+  "version": "3.0.0",
+  "description": "Deep research, industry and competitor analysis with evidence checks and decision change review.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Scout Research",
+    "shortDescription": "行业、竞品与深度研究，复核证据与历史决策"
+  },
+  "mcpServers": "./codex.mcp.json",
+  "requires_local_executor": true,
+  "author": {
+    "name": "Vendow-ZQ"
+  },
+  "license": "MIT"
+}

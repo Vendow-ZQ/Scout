@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "scout": {
+      "command": "uv",
+      "cwd": ".",
+      "env_vars": ["UV_CACHE_DIR", "UV_OFFLINE", "SCOUT_DB"],
+      "args": ["run", "--no-project", "--script", "skills/scout-research/scripts/server.py"]
+    }
+  }
+}

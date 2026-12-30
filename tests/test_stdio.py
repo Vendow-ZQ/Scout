@@ -1,0 +1,42 @@
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+ROOT = Path(__file__).resolve().parents[1]/"plugins/scout/skills/scout-research"
+
+
+class MCPTests(unittest.IsolatedAsyncioTestCase):
+    async def test_protocol(self):
+        with tempfile.TemporaryDirectory() as folder:
+            args = [str(ROOT/"scripts/server.py")]
+            if os.getenv("SCOUT_TEST_UV"):
+                args = ["run","--offline","--no-project","--script",*args]
+            proc = StdioServerParameters(command="uv" if len(args)>1 else sys.executable,args=args,
+                env={**os.environ,"SCOUT_DB":str(Path(folder)/"history.sqlite")})
+            async with stdio_client(proc) as streams, ClientSession(*streams) as session:
+                await session.initialize()
+                available = {tool.name for tool in (await session.list_tools()).tools}
+                async def call(name, **kwargs):
+                    available.discard(name)
+                    result = await session.call_tool(name,kwargs)
+                    self.assertFalse(result.isError,result)
+                    return result
+                await call("scout_guides", search="industry")
+                self.assertTrue((await session.call_tool("scout_read",{"guide":"../secret"})).isError)
+                a,b = [json.loads((ROOT/"assets"/f"{key}.json").read_text()) for key in ("baseline","followup")]
+                result = await call("scout_read",guide="baseline",limit=8000)
+                self.assertEqual(json.loads(result.structuredContent["content"]),a)
+                self.assertEqual((await call("scout_audit",snapshot=b)).structuredContent["review"],["C1","C3"])
+                self.assertIn("M1",(await call("scout_diff",before=a,after=b)).structuredContent["metric_changes"])
+                await call("scout_report",snapshot=a)
+                await call("scout_size",**json.loads((ROOT/"assets/size.json").read_text()))
+                await call("scout_history",action="save",project=a["project"],snapshot=a)
+                r = await call("scout_history",action="load",project=a["project"],as_of=a["as_of"])
+                self.assertEqual(r.structuredContent["result"],a)
+                self.assertFalse(available,available)

@@ -1,0 +1,8 @@
+{
+  "customers": 10000,
+  "adoption_rate": 0.2,
+  "paid_seats": 5,
+  "annual_net_price": 120,
+  "supplier_sales": 800000,
+  "coverage": 0.64
+}

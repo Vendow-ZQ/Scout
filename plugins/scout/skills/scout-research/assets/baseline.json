@@ -1,0 +1,105 @@
+{
+  "project": "虚构示例 · Atlas",
+  "as_of": "2026-05-01",
+  "sources": [
+    {
+      "id": "S1",
+      "location": "https://example.org/S1",
+      "origin": "A 官方",
+      "observed": "2026-04-30"
+    },
+    {
+      "id": "S2",
+      "location": "https://example.org/S2",
+      "origin": "研究组",
+      "observed": "2026-04-25"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "S1",
+      "locator": "套餐表行1",
+      "excerpt": "免费版不支持任务恢复。"
+    },
+    {
+      "id": "E2",
+      "source": "S2",
+      "locator": "体验记录4",
+      "excerpt": "受访者因中断重做任务。"
+    },
+    {
+      "id": "E3",
+      "source": "S1",
+      "locator": "套餐表行2",
+      "excerpt": "专业版每席每月20美元。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "竞品 A 免费版不支持任务恢复",
+      "support": [
+        "E1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "观察到任务中断造成返工",
+      "support": [
+        "E2"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "专业版可作为单席价格基线",
+      "support": [
+        "E3"
+      ],
+      "metrics": [
+        "M1"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "document": "示例 PRD",
+      "section": "1",
+      "action": "宣传相对 A 免费版的独家能力",
+      "depends": [
+        "C1"
+      ]
+    },
+    {
+      "id": "D2",
+      "document": "示例 PRD",
+      "section": "2",
+      "action": "保留可用性实验",
+      "depends": [
+        "C2"
+      ]
+    },
+    {
+      "id": "D3",
+      "document": "示例 PRD",
+      "section": "3",
+      "action": "沿用同口径价格基线",
+      "depends": [
+        "C3"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "id": "M1",
+      "definition": "标价",
+      "population": "专业版",
+      "unit": "USD/席/月",
+      "region": "US",
+      "period_basis": "月付",
+      "value": 20,
+      "evidence": "E3"
+    }
+  ]
+}

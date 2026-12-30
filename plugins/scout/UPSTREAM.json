@@ -1,0 +1,663 @@
+{
+  "collect": {
+    "commit": "aeb8ca0",
+    "files": {
+      "collect/GUIDE.md": {
+        "path": "skills/apify-easy-competitive-intelligence/SKILL.md",
+        "sha256": "c38b319070c9f5c4c1700a4360a9c3c238b3974caadcd5f30866f6357acdd773"
+      },
+      "collect/LICENSE": {
+        "path": "LICENSE",
+        "sha256": "37c9b417332af22e146d381766f284649483fb6ece17ca566584bf6adcf89135"
+      },
+      "collect/reference/actor-schemas.md": {
+        "path": "skills/apify-easy-competitive-intelligence/reference/actor-schemas.md",
+        "sha256": "379505c565badfd35667bfdd1fbae6484d601deab94a976c669dc51998864949"
+      },
+      "collect/reference/modules/competitor-snapshot.md": {
+        "path": "skills/apify-easy-competitive-intelligence/reference/modules/competitor-snapshot.md",
+        "sha256": "70e52c5dc698e2fb6b450920aba5f8e70101402c2b4c1a607aaa0b3ec6ad77fd"
+      },
+      "collect/reference/modules/content-seo.md": {
+        "path": "skills/apify-easy-competitive-intelligence/reference/modules/content-seo.md",
+        "sha256": "35514a4b309d510b074a2fce159863d794efb4cb62cebae0c6c84f5fe4168ddb"
+      },
+      "collect/reference/modules/hiring-signals.md": {
+        "path": "skills/apify-easy-competitive-intelligence/reference/modules/hiring-signals.md",
+        "sha256": "d9e1404d88364c9059c977662ab8f96cfce6df337dc6004bac6f56d6f60db975"
+      },
+      "collect/reference/modules/market-landscape.md": {
+        "path": "skills/apify-easy-competitive-intelligence/reference/modules/market-landscape.md",
+        "sha256": "dd6d4498c8b47707cfae5db3269d5644a206aed87fdd1145a5708ab2e5ce7a4c"
+      },
+      "collect/reference/modules/pricing-deep-dive.md": {
+        "path": "skills/apify-easy-competitive-intelligence/reference/modules/pricing-deep-dive.md",
+        "sha256": "f30a5a34ed07bbd52c6a94702c485642554bde81b91134accf6eb0573c1cc95b"
+      },
+      "collect/reference/modules/pricing-intelligence.md": {
+        "path": "skills/apify-easy-competitive-intelligence/reference/modules/pricing-intelligence.md",
+        "sha256": "905113c12e0772fed13ef755746bad3f5d6dcee93f103f96a84170f098a4dc23"
+      },
+      "collect/reference/modules/review-intelligence.md": {
+        "path": "skills/apify-easy-competitive-intelligence/reference/modules/review-intelligence.md",
+        "sha256": "68bca3dd73e361f39cbf10a96e442d4e50eea3337d9e67c83a59f77fc9826fa6"
+      },
+      "collect/reference/multi-module-playbook.md": {
+        "path": "skills/apify-easy-competitive-intelligence/reference/multi-module-playbook.md",
+        "sha256": "910f678be08e8e728abf7de9c5685dd99f2b6ada07dfb94ded87e07a85a98707"
+      },
+      "collect/reference/verification-checklist.md": {
+        "path": "skills/apify-easy-competitive-intelligence/reference/verification-checklist.md",
+        "sha256": "d6040c0fa45fb0bf14beaa20b453ca5e07b522fe6dd91bdf1c653d3d9bf7efa2"
+      }
+    },
+    "license": "Apache-2.0",
+    "repo": "apify/awesome-skills"
+  },
+  "finance": {
+    "commit": "18162e3",
+    "files": {
+      "finance/LICENSE": {
+        "path": "LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "finance/agents/market-researcher.md": {
+        "path": "plugins/agent-plugins/market-researcher/agents/market-researcher.md",
+        "sha256": "274316fb54f895acc29e589f34d7b506f60d878fc4a477f5403ab99c0611ae6d"
+      },
+      "finance/skills/competitive-analysis/GUIDE.md": {
+        "path": "plugins/agent-plugins/market-researcher/skills/competitive-analysis/SKILL.md",
+        "sha256": "65c6e2a68ba67660076e1f5b7d3602f71b3e97d3cdc1f2a6b03c12c05c24f1f9"
+      },
+      "finance/skills/competitive-analysis/references/frameworks.md": {
+        "path": "plugins/agent-plugins/market-researcher/skills/competitive-analysis/references/frameworks.md",
+        "sha256": "93b3f437c8da7a48e8a77603bd4eb47aba5880e40afdc1d77b8e590bd02c61b7"
+      },
+      "finance/skills/competitive-analysis/references/schemas.md": {
+        "path": "plugins/agent-plugins/market-researcher/skills/competitive-analysis/references/schemas.md",
+        "sha256": "4bc65ebead267d789a0824342d7e59ac7ff133e873f3c32675bf351d472c9e6d"
+      },
+      "finance/skills/comps-analysis/GUIDE.md": {
+        "path": "plugins/agent-plugins/market-researcher/skills/comps-analysis/SKILL.md",
+        "sha256": "2d49d9d694297da6ca3b084564ce10ed496f4ff21f275dae6b6c50d7b4dd889a"
+      },
+      "finance/skills/idea-generation/GUIDE.md": {
+        "path": "plugins/agent-plugins/market-researcher/skills/idea-generation/SKILL.md",
+        "sha256": "e5f49f0f513fc434bb3448c8a942f6f99f66457e425a65b9375bb230922e9a45"
+      },
+      "finance/skills/pptx-author/GUIDE.md": {
+        "path": "plugins/agent-plugins/market-researcher/skills/pptx-author/SKILL.md",
+        "sha256": "db3f0f249787e2a4d5baf75daf9f5e96f151d1a84e89a1215cc59716a2e97bec"
+      },
+      "finance/skills/sector-overview/GUIDE.md": {
+        "path": "plugins/agent-plugins/market-researcher/skills/sector-overview/SKILL.md",
+        "sha256": "8d4b7b47c3fe1591bde0a4260b1ffbe489e7ddbe3eddd3dbeb046ce29f315608"
+      }
+    },
+    "license": "Apache-2.0",
+    "repo": "anthropics/financial-services"
+  },
+  "industry": {
+    "commit": "5907767",
+    "files": {
+      "industry/GUIDE.md": {
+        "path": "skills/industry-research/SKILL.md",
+        "sha256": "5080b5a1ff680b714036a223bf661aa865d1ced83406c48afe9f66630a587c5c"
+      },
+      "industry/LICENSE": {
+        "path": "skills/industry-research/LICENSE",
+        "sha256": "6ef309a35edab276cccebea28cb17418aed3d550244d3a3de88e0b1bd13e273e"
+      },
+      "industry/assets/company-product-template.md": {
+        "path": "skills/industry-research/assets/company-product-template.md",
+        "sha256": "a25db5b607630a8dac0316cd1304f490e537e41f4d19be2a8324f37f84eb2874"
+      },
+      "industry/assets/industry-overview-template.md": {
+        "path": "skills/industry-research/assets/industry-overview-template.md",
+        "sha256": "f01840b5cb1c49508c67548350d12fd313660b002bdf1595e6b55ba23676533f"
+      },
+      "industry/assets/research-prompt-template.md": {
+        "path": "skills/industry-research/assets/research-prompt-template.md",
+        "sha256": "82d906a248c75e061904d6606ccfddbfb814de9557585f4c2ebaec72e4c06821"
+      },
+      "industry/assets/specific-question-template.md": {
+        "path": "skills/industry-research/assets/specific-question-template.md",
+        "sha256": "c71c8a66144e803c1410f9b243bf156c2be6abca923e610047a756cf6f5d6e98"
+      },
+      "industry/references/capital-market-question.md": {
+        "path": "skills/industry-research/references/capital-market-question.md",
+        "sha256": "6cbe24fbfcd0bfda0b147404328710c5cfaf690377a8abf2df6fa6ad73f2830c"
+      },
+      "industry/references/common-report-section-contract.md": {
+        "path": "skills/industry-research/references/common-report-section-contract.md",
+        "sha256": "89cb14dcdfca49e01ce5f7cf27d6b43032b8aaad75e13bf665ed4b40331a03c7"
+      },
+      "industry/references/company-product-few-shot.md": {
+        "path": "skills/industry-research/references/company-product-few-shot.md",
+        "sha256": "f10995f75abc6d42f16c097f6334e1005353bd131cd92b85250a8663bac7c392"
+      },
+      "industry/references/company-product-output-contract.md": {
+        "path": "skills/industry-research/references/company-product-output-contract.md",
+        "sha256": "2afb6b742fc5fe366454794543e62542dcc25bd935c1d2d7777911df806835e0"
+      },
+      "industry/references/deep-research-engine.md": {
+        "path": "skills/industry-research/references/deep-research-engine.md",
+        "sha256": "325fa31b9f9560ab54804b58b8b65508ed8bb84f371e6fbfb834b113c9061614"
+      },
+      "industry/references/deep-search-protocol.md": {
+        "path": "skills/industry-research/references/deep-search-protocol.md",
+        "sha256": "bcb2a6e22653a036aebab7674614b19200242eaa52e1d036cfe81c51fbbf8862"
+      },
+      "industry/references/industry-map.md": {
+        "path": "skills/industry-research/references/industry-map.md",
+        "sha256": "fcea60f768699b417288c0d5db14b54b524c786f2f35b230cac4b2c02e781af5"
+      },
+      "industry/references/industry-overview-output-contract.md": {
+        "path": "skills/industry-research/references/industry-overview-output-contract.md",
+        "sha256": "d0f03e0c29d34a2f3fb920512a41e8c6b50fea33922d93ba58c04fbaa1a70926"
+      },
+      "industry/references/information-sources.md": {
+        "path": "skills/industry-research/references/information-sources.md",
+        "sha256": "6889907e46f474ffead4e578367d6bd432b11355430e47fd64475d24515f79fb"
+      },
+      "industry/references/institutional-report-benchmarks.md": {
+        "path": "skills/industry-research/references/institutional-report-benchmarks.md",
+        "sha256": "17f958c18433bb28b0e467bfbd07e73ee32c095a0cf796299cb1579747d53866"
+      },
+      "industry/references/layered-analysis.md": {
+        "path": "skills/industry-research/references/layered-analysis.md",
+        "sha256": "cfbfc30fdb09f1a0ec96684cbfcbf4af14382db6623b66b8d2510d6aa02ada90"
+      },
+      "industry/references/lifecycle.md": {
+        "path": "skills/industry-research/references/lifecycle.md",
+        "sha256": "766ee81d4846a6e6b0a41f7a4579c495b35b2fca834131506443f651d6ac67d1"
+      },
+      "industry/references/output-format.md": {
+        "path": "skills/industry-research/references/output-format.md",
+        "sha256": "28fae4ca32673bdc0d847c4055c431fb4e85723a26e46651f917fb1a9daf7296"
+      },
+      "industry/references/pressure-test.md": {
+        "path": "skills/industry-research/references/pressure-test.md",
+        "sha256": "35a950447a87b41f8e51d3fc97f9b4eae3790195afce5b63669285fca295bf74"
+      },
+      "industry/references/primary-source-first.md": {
+        "path": "skills/industry-research/references/primary-source-first.md",
+        "sha256": "05d5adacc120dd0d7bd0139534267016729371ef5a1fdad003ade6b5052827fc"
+      },
+      "industry/references/problem-decomposition.md": {
+        "path": "skills/industry-research/references/problem-decomposition.md",
+        "sha256": "bafac98262aa3fe3a236f45da5f3c053c641e34997849b2f57229c66afffee20"
+      },
+      "industry/references/profitability-indicators.md": {
+        "path": "skills/industry-research/references/profitability-indicators.md",
+        "sha256": "94a46082554e8d9fb055226261d125bdaab9804047268c768dc1d5190959cb3f"
+      },
+      "industry/references/prosperity-indicators.md": {
+        "path": "skills/industry-research/references/prosperity-indicators.md",
+        "sha256": "1bb9aa01f8f38046f7ba0cbbd75b319bbaa81e16755612235dbcad0e0f861da1"
+      },
+      "industry/references/report-compliance.md": {
+        "path": "skills/industry-research/references/report-compliance.md",
+        "sha256": "d50d7035d73e26a136ed835702745b930402b9f69e6d6b159f93e46edb373cc7"
+      },
+      "industry/references/report-depth-rubric.md": {
+        "path": "skills/industry-research/references/report-depth-rubric.md",
+        "sha256": "7a37634bd05896e5d1e9317d8bd53f3c20f3362db35557d3ce681646fa7b9f09"
+      },
+      "industry/references/report-language.md": {
+        "path": "skills/industry-research/references/report-language.md",
+        "sha256": "3cdcd5fbb85fa437b3c63dc67f8c8eadf23c9adbbb2b1ab6b20db9732539bad6"
+      },
+      "industry/references/report-output-modes.md": {
+        "path": "skills/industry-research/references/report-output-modes.md",
+        "sha256": "360e8b494f51fbbfff365d5de5b1653dfd7066b3b87c6c607a143edde8f3c3ff"
+      },
+      "industry/references/report-regression-tests.md": {
+        "path": "skills/industry-research/references/report-regression-tests.md",
+        "sha256": "4d074ed08c2e961721469fb8b0fec7303cd47fe5dd00c5da56da5d78cf4f95f5"
+      },
+      "industry/references/research-brief-builder.md": {
+        "path": "skills/industry-research/references/research-brief-builder.md",
+        "sha256": "89d35f66b629bf58a3a49cb96844907d019a8bf0f82c498d582cb08ebf247458"
+      },
+      "industry/references/research-pipeline.md": {
+        "path": "skills/industry-research/references/research-pipeline.md",
+        "sha256": "4fdcd1db473807208d5c63d3a8660339a6552191d16ab18fbabab946cfd472cd"
+      },
+      "industry/references/research-plan.md": {
+        "path": "skills/industry-research/references/research-plan.md",
+        "sha256": "e51bf57d3db978754fd82f2fc99fc1918691402c15a0cd457bdc734d689838ed"
+      },
+      "industry/references/routing-sanity-check.md": {
+        "path": "skills/industry-research/references/routing-sanity-check.md",
+        "sha256": "b3a702c2be60a3097e57dcd82dfed60449770e0a159e9291084160eb3c6fbff1"
+      },
+      "industry/references/section-depth-playbook.md": {
+        "path": "skills/industry-research/references/section-depth-playbook.md",
+        "sha256": "04e18494f244d3203cc8bee970f1e95caf6e32ba432b92827bf1c993affc7199"
+      },
+      "industry/references/seven-modules.md": {
+        "path": "skills/industry-research/references/seven-modules.md",
+        "sha256": "7b038daa23cb0bcdaee144da0ec03b24f2cdef5d1ec23e2a351bf845460baffd"
+      },
+      "industry/references/source-registry-company-and-market.md": {
+        "path": "skills/industry-research/references/source-registry-company-and-market.md",
+        "sha256": "4deed39b9ae3f77bc8be35d96df9fc9066985ab794d2227a75609194eb0720fa"
+      },
+      "industry/references/source-registry-official-and-industry.md": {
+        "path": "skills/industry-research/references/source-registry-official-and-industry.md",
+        "sha256": "05c93870363ae96c67146a71e1fc0e9fcbeeb0467103876d18db16ac1e7ae6ab"
+      },
+      "industry/references/source-registry-research-and-technology.md": {
+        "path": "skills/industry-research/references/source-registry-research-and-technology.md",
+        "sha256": "02cf7fb9a7c2beb2be2d1f22b6acba341aaea7966e09b072acc05b055d3e3199"
+      },
+      "industry/references/source-registry-schema.md": {
+        "path": "skills/industry-research/references/source-registry-schema.md",
+        "sha256": "fee4f6b8622402a382877337176b1fb2fe0e20f868acefe6e90a14cff11a3442"
+      },
+      "industry/references/specific-question-output-contract.md": {
+        "path": "skills/industry-research/references/specific-question-output-contract.md",
+        "sha256": "314363f8f38f1194b835c99f8eacc387a359bca38dd502857ef942256de2840c"
+      },
+      "industry/references/user-intake.md": {
+        "path": "skills/industry-research/references/user-intake.md",
+        "sha256": "756a5366a8111c067cbe5b4eedf1bdd8b2461f185e64e4102b39a8e90d6c5b01"
+      },
+      "industry/references/valuation-logic.md": {
+        "path": "skills/industry-research/references/valuation-logic.md",
+        "sha256": "3ba4f05e8d92a93a3670de48e50529574478ecf4b86c74270ee24844b29eaf3e"
+      },
+      "industry/scripts/deep_search_contract_check.py": {
+        "path": "skills/industry-research/scripts/deep_search_contract_check.py",
+        "sha256": "19287eceb05c3e77f01c4c7376b08da8fd7ea05419f4a7ca5f238501950141fb"
+      },
+      "industry/scripts/report_batch_check.py": {
+        "path": "skills/industry-research/scripts/report_batch_check.py",
+        "sha256": "898f03af962e2dc94871e808b2ffd97d12907d3afe9384157a0c96c3feb4c4e1"
+      },
+      "industry/scripts/report_contract_check.py": {
+        "path": "skills/industry-research/scripts/report_contract_check.py",
+        "sha256": "d6584a91a6c2771bf5680e4e63ebb62440cf27596a43e040f090a360b9e5e283"
+      },
+      "industry/scripts/source_contract_check.py": {
+        "path": "skills/industry-research/scripts/source_contract_check.py",
+        "sha256": "3f8684b57090177f32f202a657e0afd5e9d0a4e3896f5e1eecfff4ad63a2f917"
+      },
+      "industry/scripts/truthfulness_contract_check.py": {
+        "path": "skills/industry-research/scripts/truthfulness_contract_check.py",
+        "sha256": "559eb7a18fec74bdb13d417257babd23fa61625c5a1b20f52077f5d2e10fffba"
+      }
+    },
+    "license": "Apache-2.0",
+    "repo": "lu90/industry-research-skill"
+  },
+  "ledger": {
+    "commit": "8eb3d94",
+    "files": {
+      "ledger/LICENSE": {
+        "path": "LICENSE",
+        "sha256": "8a618fe16d0c109add8ab97948926e4f34240dab0caef53ccfada4c0579519ea"
+      },
+      "ledger/docs/schema.md": {
+        "path": "docs/schema.md",
+        "sha256": "683c237fefaefe0b4e6bf5ae727d8e4bab51f8c18cd09ffb9fa1f1b794cd9325"
+      },
+      "ledger/schema/LICENSE": {
+        "path": "schema/LICENSE",
+        "sha256": "57fa381043db0d9960f3851590f3705063de0fd629d3e55db70b70267a79c41f"
+      },
+      "ledger/schema/UPSTREAM.json": {
+        "path": "schema/UPSTREAM.json",
+        "sha256": "1ad753f3f09127ad46c7c2263fb8477270f8b252771157e721b46a23cadb9321"
+      },
+      "ledger/schema/evidence-ledger.schema.json": {
+        "path": "schema/evidence-ledger.schema.json",
+        "sha256": "8d8ba4f444d68aee4e05d137e76a5192c54c1ff3461562f8259bfac31a6c60d8"
+      },
+      "ledger/src/evidence_ledger_mcp/__init__.py": {
+        "path": "src/evidence_ledger_mcp/__init__.py",
+        "sha256": "2942b41084a80df58a834a3f6ebb23a94bbc79e0ce62c13804cb99e2154bbb5a"
+      },
+      "ledger/src/evidence_ledger_mcp/__main__.py": {
+        "path": "src/evidence_ledger_mcp/__main__.py",
+        "sha256": "09791d25c3f232db7e8c8f1db523822bc14bfb662fde55b88513226d7787e4d9"
+      },
+      "ledger/src/evidence_ledger_mcp/checks.py": {
+        "path": "src/evidence_ledger_mcp/checks.py",
+        "sha256": "28d5d814d55769a3fe5f913630fcf6b32daa3ce44e2f834b966f18371382a853"
+      },
+      "ledger/src/evidence_ledger_mcp/embed.py": {
+        "path": "src/evidence_ledger_mcp/embed.py",
+        "sha256": "7a98d5b9d2942957d672fe54e8606db00a51eff9b11d6cdd08d2e21675c713c2"
+      },
+      "ledger/src/evidence_ledger_mcp/export.py": {
+        "path": "src/evidence_ledger_mcp/export.py",
+        "sha256": "709341eaf268e697497ba6c3613ab461c0651746071337492735d26e8814f72c"
+      },
+      "ledger/src/evidence_ledger_mcp/fetch.py": {
+        "path": "src/evidence_ledger_mcp/fetch.py",
+        "sha256": "90a5ee5c470efca2593e0aa4f3f9168b8f1d6283c21413ce06d01f42c181c571"
+      },
+      "ledger/src/evidence_ledger_mcp/ledger.py": {
+        "path": "src/evidence_ledger_mcp/ledger.py",
+        "sha256": "fa0e3f3dedad9f441e519c487c73b4c4b125b7bb6b89cd04a16a82cecfc87ef7"
+      },
+      "ledger/src/evidence_ledger_mcp/link-map.schema.json": {
+        "path": "src/evidence_ledger_mcp/link-map.schema.json",
+        "sha256": "642f634246bc00d82d8722e50a812032fb4bd4980712b1cac12cbf855d73be30"
+      },
+      "ledger/src/evidence_ledger_mcp/links.py": {
+        "path": "src/evidence_ledger_mcp/links.py",
+        "sha256": "3e18922f92decbc2a4c57ae517d497642bc0880b49beddc7d846b242051741cd"
+      },
+      "ledger/src/evidence_ledger_mcp/migrate.py": {
+        "path": "src/evidence_ledger_mcp/migrate.py",
+        "sha256": "0e81c6e2cf975d3d4aa9c06b9300c6cbcab73545905033342b062c33765eb182"
+      },
+      "ledger/src/evidence_ledger_mcp/schema.py": {
+        "path": "src/evidence_ledger_mcp/schema.py",
+        "sha256": "9e464455117eb5b796fa199857581bd5ce41343ac840ddad90dc1461d5f66660"
+      },
+      "ledger/src/evidence_ledger_mcp/server.py": {
+        "path": "src/evidence_ledger_mcp/server.py",
+        "sha256": "afafefbd9780bdadf3f71496361176994b37b29928e178692c4b12038822ad66"
+      },
+      "ledger/src/evidence_ledger_mcp/summary.py": {
+        "path": "src/evidence_ledger_mcp/summary.py",
+        "sha256": "ed4606aedc4cbc6ec1d93bdc2b9855322b437a3fd117efe2de820f3b2156a6e2"
+      }
+    },
+    "license": "MIT + schema CC-BY-4.0",
+    "repo": "matthiaskloft/evidence-ledger-mcp"
+  },
+  "market": {
+    "commit": "6c6e8bd",
+    "files": {
+      "market/GUIDE.md": {
+        "path": "SKILL.md",
+        "sha256": "3f1073e37687ac91a3a2b94629274804d41e6543f80de1530797c984e9115926"
+      },
+      "market/LICENSE": {
+        "path": "LICENSE",
+        "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+      },
+      "market/frameworks/competitive.md": {
+        "path": "frameworks/competitive.md",
+        "sha256": "540ca6b40f4f9f1c9beb18bfc7b4a96f25af3a4f5117becf0aede4e49e129f85"
+      },
+      "market/frameworks/executive.md": {
+        "path": "frameworks/executive.md",
+        "sha256": "4d64f95446350cd0c930cdb9a2f86ebd48c98789458f992a297332d4144cd7bb"
+      },
+      "market/frameworks/financial.md": {
+        "path": "frameworks/financial.md",
+        "sha256": "38071ca45ddc8c9cec845c014a14ca1882a29280d3a206520e954131ba236ddc"
+      },
+      "market/frameworks/gtm.md": {
+        "path": "frameworks/gtm.md",
+        "sha256": "dd6fecf13b99a0c66940ace8355ad33da4981c58df8cbcd465ead0c68418882a"
+      },
+      "market/frameworks/journey.md": {
+        "path": "frameworks/journey.md",
+        "sha256": "1ccde7852c78cfcd703393071b0e0473783720622e9ded725208ede8b55b46a6"
+      },
+      "market/frameworks/market-entry.md": {
+        "path": "frameworks/market-entry.md",
+        "sha256": "059d3fded5f35bfbeade36c1f89179505d92b1f577279d81b50de301eb83ba70"
+      },
+      "market/frameworks/market-sizing.md": {
+        "path": "frameworks/market-sizing.md",
+        "sha256": "fd2ea64dd7a5c55329e3f042810ea86fc0a9b1018acaef788186fb22f05b194c"
+      },
+      "market/frameworks/personas.md": {
+        "path": "frameworks/personas.md",
+        "sha256": "fc45d5b49d9b6db828d759751a7b2e8c096d357bce7a369e434a7da44bc8974e"
+      },
+      "market/frameworks/pricing.md": {
+        "path": "frameworks/pricing.md",
+        "sha256": "1082a2d6b76b05d3324b2dab154d321dcdf58d53ffdc5f3f28a94c9f063991b0"
+      },
+      "market/frameworks/risk.md": {
+        "path": "frameworks/risk.md",
+        "sha256": "fac2208a354b68854b88e8cadce4b520c26d5e24f147357f16df70e853f45946"
+      },
+      "market/frameworks/swot-porters.md": {
+        "path": "frameworks/swot-porters.md",
+        "sha256": "1c20689a817e93cc697737469cf2ac40f67923f315de7e7cbb82c83bc80e4e6a"
+      },
+      "market/frameworks/trends.md": {
+        "path": "frameworks/trends.md",
+        "sha256": "1797c69160fde99675d8492324d3d9bc30f8b2d055e70df050837c9c1c59694a"
+      },
+      "market/scripts/skills/__init__.py": {
+        "path": "scripts/skills/__init__.py",
+        "sha256": "311e3195d5ebde6ca65656b56e827ffc61ec8e443d1962b9246f2a3805c7623b"
+      },
+      "market/scripts/skills/lib/__init__.py": {
+        "path": "scripts/skills/lib/__init__.py",
+        "sha256": "56158eb21362e33c96449907083a1200b42f5f7e74ac8854db90c3573c0242e8"
+      },
+      "market/scripts/skills/lib/workflow/__init__.py": {
+        "path": "scripts/skills/lib/workflow/__init__.py",
+        "sha256": "189272a11041efcc6a1ee87e3febd1f4bb711fda7875f4f3374a366b24d7b4c1"
+      },
+      "market/scripts/skills/lib/workflow/core.py": {
+        "path": "scripts/skills/lib/workflow/core.py",
+        "sha256": "56d7bd8ca79bdda18fcff5bcbc5a6849706e08ec04309906b7111f84d7a37d07"
+      },
+      "market/scripts/skills/lib/workflow/prompts/__init__.py": {
+        "path": "scripts/skills/lib/workflow/prompts/__init__.py",
+        "sha256": "06aec2afeb60357499c7f33da159f4354dd07ed0a6cb6ca3d48d6b4182c99b02"
+      },
+      "market/scripts/skills/lib/workflow/prompts/step.py": {
+        "path": "scripts/skills/lib/workflow/prompts/step.py",
+        "sha256": "8c64db4f6d24eb6f402ae0cfcbf6733785cfa4b8b5b4a0ce840086a29e5fda17"
+      },
+      "market/scripts/skills/market_research/__init__.py": {
+        "path": "scripts/skills/market_research/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "market/scripts/skills/market_research/research.py": {
+        "path": "scripts/skills/market_research/research.py",
+        "sha256": "c3bc5493a4def3a3c8ef1eb950c064332be315759924f89748c58562a2e21ad3"
+      }
+    },
+    "license": "MIT",
+    "repo": "PJharwal/market-research-skill"
+  },
+  "oci": {
+    "commit": "f214103",
+    "files": {
+      "oci/LICENSE": {
+        "path": "LICENSE",
+        "sha256": "057a8c14c5c20fcafbea0ed1fd8b5cc81fe124c62f9953f5ee414c32118961be"
+      },
+      "oci/SPEC.md": {
+        "path": "SPEC.md",
+        "sha256": "1c4be5dff1136be8cb7d6d7be64ca26652ccdbe423ca8fcda7d3e4d54e2680b9"
+      }
+    },
+    "license": "MIT",
+    "repo": "Atomic-47-Labs/open-competitive-intelligence"
+  },
+  "pm": {
+    "commit": "cda82fc",
+    "files": {
+      "pm/LICENSE": {
+        "path": "product-management/LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "pm/skills/competitive-brief/GUIDE.md": {
+        "path": "product-management/skills/competitive-brief/SKILL.md",
+        "sha256": "720916695f99a70e723be02d0123908c9c968ce56e1ffdeeb423014587017cd2"
+      },
+      "pm/skills/metrics-review/GUIDE.md": {
+        "path": "product-management/skills/metrics-review/SKILL.md",
+        "sha256": "e92f364b668074c72b36fd0f69a6adef2ead66640b2c17dc824c043fb613d278"
+      },
+      "pm/skills/synthesize-research/GUIDE.md": {
+        "path": "product-management/skills/synthesize-research/SKILL.md",
+        "sha256": "ae98c11102545c911a1ea5d8527be0e08a3db8e53327f2865f0db19bbb2d7e9c"
+      }
+    },
+    "license": "Apache-2.0",
+    "repo": "anthropics/knowledge-work-plugins"
+  },
+  "radar": {
+    "commit": "b8c6754",
+    "files": {
+      "radar/GUIDE.md": {
+        "path": "track-startup-competitors/SKILL.md",
+        "sha256": "5a5ed32ee5e937aadc53c035654456570be2cecb3e0e13a0cad63b2ce9c5e116"
+      },
+      "radar/LICENSE": {
+        "path": "LICENSE",
+        "sha256": "688e55c45116f53aef1e232a9ae4e22c84a566ba3e9dc63513207b31db2ce0a1"
+      },
+      "radar/references/evidence-and-confidence.md": {
+        "path": "track-startup-competitors/references/evidence-and-confidence.md",
+        "sha256": "f47a9d2d5301f191d6b1f44c285423d8d7753770920b1fd50e00aa042b3d58c6"
+      },
+      "radar/references/identity-and-deduplication.md": {
+        "path": "track-startup-competitors/references/identity-and-deduplication.md",
+        "sha256": "cd3c45c66e28f9c34ad5a5ebebbe433499a84f4b0a3c9eabd0736608f5be5936"
+      },
+      "radar/references/impact-scoring.md": {
+        "path": "track-startup-competitors/references/impact-scoring.md",
+        "sha256": "24bfd03843357385077c35a1b36e22524e7141fc12b0972a82deac7b46b8bb2e"
+      },
+      "radar/references/report-schema.md": {
+        "path": "track-startup-competitors/references/report-schema.md",
+        "sha256": "5f94c18ddd62a83b863031317afd4f2e1e2cba870262c90175f7a010351e6b58"
+      },
+      "radar/references/research-safety.md": {
+        "path": "track-startup-competitors/references/research-safety.md",
+        "sha256": "785d87ac58d3a3f757ca43b722a8b17440f739064987604bee8f2e006c7b57e0"
+      },
+      "radar/references/snapshot-schema.md": {
+        "path": "track-startup-competitors/references/snapshot-schema.md",
+        "sha256": "a8db8df4ee09d5cc4bd5e03dbfc9cb37f63b6012cc918854b028c9fdb900fa3d"
+      },
+      "radar/references/source-strategy.md": {
+        "path": "track-startup-competitors/references/source-strategy.md",
+        "sha256": "7bd53b6117c02305d55fc6e6f9780a212bd2c3eedb4ccce3ebd28ead1cdd86aa"
+      },
+      "radar/scripts/compare_snapshots.mjs": {
+        "path": "track-startup-competitors/scripts/compare_snapshots.mjs",
+        "sha256": "06e11a35c16c2cf3427cd08e9d7bb091013a448f28b482861fe8616e649c2cf4"
+      },
+      "radar/scripts/export_evidence.mjs": {
+        "path": "track-startup-competitors/scripts/export_evidence.mjs",
+        "sha256": "a14ad0c5919e1d52074e5795809b5a636f9d05f374dd400aeecd1bb3127ce389"
+      },
+      "radar/scripts/generate_report.mjs": {
+        "path": "track-startup-competitors/scripts/generate_report.mjs",
+        "sha256": "045f97f43dfceeec3b31bf9d42aa4fd8d3d03c2d3934d3c5d039bb11369aaf2b"
+      }
+    },
+    "license": "MIT",
+    "repo": "Kappaemme-git/startup-competitor-radar"
+  },
+  "research": {
+    "commit": "e52a925",
+    "files": {
+      "research/LICENSE": {
+        "path": "LICENSE",
+        "sha256": "25ba8a25365fdc8475b0f7b4818d8ea629cb69d24e30632b0e1a95c759d7368a"
+      },
+      "research/research-manager/GUIDE.md": {
+        "path": "skills/research-manager/SKILL.md",
+        "sha256": "fc8fb52d57cbae4c754fd7bf9e6023dbf54fd4e796152d87786749e1f30d2c37"
+      },
+      "research/research-manager/references/event-taxonomy.md": {
+        "path": "skills/research-manager/references/event-taxonomy.md",
+        "sha256": "49a273dca8d05cbe27ad80f4e78907dea23d710db6ced635082204b5c040527b"
+      },
+      "research/research-manager/references/taste-comments.md": {
+        "path": "skills/research-manager/references/taste-comments.md",
+        "sha256": "b6382632024d61ad57aff83d22caaef6858a8d511ffe141bc76ce34c5f73ca93"
+      },
+      "research/research-manager/templates/reader-report.md": {
+        "path": "skills/research-manager/templates/reader-report.md",
+        "sha256": "dcbd8f19a2bec93c56f09d453339939ef2079f027f5ffb786d39e46d459995d4"
+      },
+      "research/rigor-reviewer/GUIDE.md": {
+        "path": "skills/rigor-reviewer/SKILL.md",
+        "sha256": "19324b1fadfdc612ec9a2cf43b8db2e86948fc61a745feef52d3e0edab5130c6"
+      },
+      "research/rigor-reviewer/references/review-dimensions.md": {
+        "path": "skills/rigor-reviewer/references/review-dimensions.md",
+        "sha256": "faf4c6c61a6f91e019407724b34b338827e0ffab4b7524aef3b579a26668c625"
+      }
+    },
+    "license": "MIT",
+    "repo": "ARA-Labs/Agent-Native-Research-Artifact"
+  },
+  "sales": {
+    "commit": "cda82fc",
+    "files": {
+      "sales/LICENSE": {
+        "path": "sales/LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "sales/skills/competitive-intelligence/GUIDE.md": {
+        "path": "sales/skills/competitive-intelligence/SKILL.md",
+        "sha256": "aa0041f9133e8901fcdd4768b907c5c8f50c4f15edcce8c04b0d3a8a9a6e6811"
+      }
+    },
+    "license": "Apache-2.0",
+    "repo": "anthropics/knowledge-work-plugins"
+  },
+  "verify": {
+    "commit": "f713e3f",
+    "files": {
+      "verify/GUIDE.md": {
+        "path": "skills/verified-research/SKILL.md",
+        "sha256": "4fc9d5a888248882bef422423ca56eeb274b3d22578688895b4cfde2a8e2e257"
+      },
+      "verify/LICENSE": {
+        "path": "LICENSE",
+        "sha256": "98a599760b668bb7083c2a5eee7125ea80aab053aa1615c2023ffa8b0c636451"
+      },
+      "verify/references/analysis.md": {
+        "path": "skills/verified-research/references/analysis.md",
+        "sha256": "59d79177ddaa7c6fe8214734eb4a555b0badca2765aafd6b6798942489e15661"
+      },
+      "verify/references/briefs.md": {
+        "path": "skills/verified-research/references/briefs.md",
+        "sha256": "921a01c303ae408fef49997c6d1fc95179d79e98f53a043a6fd8cc6a1e2193fa"
+      },
+      "verify/references/question-types.md": {
+        "path": "skills/verified-research/references/question-types.md",
+        "sha256": "b3ced2815bd1e4277431b15d2b1fde721657b7c63ed82000dea63f97ded6c164"
+      },
+      "verify/references/report-templates.md": {
+        "path": "skills/verified-research/references/report-templates.md",
+        "sha256": "754257b5376855424dcde0388ef22065f38c511802833ffdd4c09adb23aa7b2e"
+      },
+      "verify/references/researching.md": {
+        "path": "skills/verified-research/references/researching.md",
+        "sha256": "fc89e5c9dd203d672f6ab53407e50d100159743964e2336be630f7a7a5113ba6"
+      },
+      "verify/references/verification.md": {
+        "path": "skills/verified-research/references/verification.md",
+        "sha256": "c9a3f452c87a3c92408a044f2adaa7fb7fbce502dff897757019807f69b1605c"
+      },
+      "verify/scripts/audit_report.py": {
+        "path": "skills/verified-research/scripts/audit_report.py",
+        "sha256": "03a80bcabc04d7a2e898bb7fca7985bceb6517572432bd8e0a3bdbb250374d52"
+      },
+      "verify/scripts/check_links.py": {
+        "path": "skills/verified-research/scripts/check_links.py",
+        "sha256": "7dac7e2c60ae88e1c47bf6aa7d2a5d9ca5ad89162f5ae8335bc3516466b4135c"
+      },
+      "verify/scripts/evidence.py": {
+        "path": "skills/verified-research/scripts/evidence.py",
+        "sha256": "85eb090f0c562f7ecefb9f6d5b35f0b00ea1b560a971a53cc9abe061ae395001"
+      }
+    },
+    "license": "MIT",
+    "repo": "JalalD/verified-research"
+  }
+}

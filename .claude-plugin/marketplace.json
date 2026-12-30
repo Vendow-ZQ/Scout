@@ -1,0 +1,16 @@
+{
+  "name": "scout-research",
+  "owner": {
+    "name": "Vendow-ZQ"
+  },
+  "plugins": [
+    {
+      "name": "scout",
+      "source": "./plugins/scout",
+      "description": "Evidence-backed market research, competitive intelligence and decision review"
+    }
+  ],
+  "metadata": {
+    "description": "Scout research workflows and local evidence tools"
+  }
+}

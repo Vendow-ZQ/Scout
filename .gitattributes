@@ -1,0 +1,2 @@
+# These selected upstream files are intentionally byte-identical to their source.
+plugins/scout/skills/scout-research/references/library/** -text linguist-vendored

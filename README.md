@@ -1,218 +1,152 @@
 # Scout
 
-**AI 竞品分析工作台 / Competitive Analysis Workbench**  
-**Version**: v2.0 architecture refresh  
-**Date**: 2026-05-28  
-**Competition**: 字节 CIS AI 全栈项目挑战赛
+**Research workflows and evidence tools for AI agents** · [试跑](#五分钟试跑) · [安装](#安装) · [方法库](plugins/scout/skills/scout-research/references/workflows/catalog.md) · [上游与许可](plugins/scout/THIRD_PARTY.md)
 
-Scout 面向产品经理、创业团队、战略/投研团队，帮助用户围绕一个赛道、产品或机会完成全链路竞品调研。它的前台交付是一份可复制到飞书继续使用的中文 **竞品调研报告 / Competitive Analysis Report**；后台能力是一套可审计的多 Agent 研究系统。
+Scout 帮产品经理和研究者完成行业研究、竞品比较与深度调研。每次研究都可以留下带日期的证据快照。下次竞品发生变化时，Scout 会沿着证据、主张和决策的关联，指出旧报告中需要复核的段落。
 
-一句话：
+> **竞品 A 上线了任务恢复。上个月的 PRD 要改哪几段？**
 
-> 结论先行，证据可追溯；报告可读，过程可审计。
+用仓库内两期虚构数据，可以得到下面的复核结果。
 
----
-
-## 1. What Scout Produces
-
-一次完整运行会生成：
-
-- `researcher/research_plan.md`
-- 多条 Research tracks，例如市场、用户、竞品、技术、商业模式、风险
-- `researcher/research_synthesis.md`
-- `analyst/analysis_plan.md`
-- 多篇 Analyst module analysis
-- `analyst/analysis_synthesis.md`
-- `editor/final_report.md`
-- `editor/editorial_notes.md`
-- `reviewer/review_scorecard.md`
-- `reviewer/revision_plan.md`
-- JSON indexes, run events, traces, and source/evidence records
-
-最终报告满足三层阅读深度：
-
-1. **1 分钟判断**：一页结论、Answer Map、风险和建议。
-2. **20 分钟深读**：市场、用户、竞品、能力、商业、风险分析。
-3. **1 小时审计**：追溯 evidence、source、module analysis、review scorecard。
-
----
-
-## 2. Architecture at a Glance
-
-主流程固定串行：
-
-```text
-Researcher -> Analyst -> Editor -> Reviewer
-```
-
-节点内部可以树状展开：
-
-```text
-Researcher
-  plan -> tracks -> synthesis
-
-Analyst
-  plan -> modules -> synthesis
-
-Editor
-  editorial plan -> final report -> editorial notes
-
-Reviewer
-  scorecard -> revision plan
-```
-
-关键设计：
-
-- Researcher 先 planning，再 ReAct-style 搜索/读取/降级/提证据。
-- Analyst 不搜索竞品，而是基于研究产物写模块级分析文章。
-- Editor 是主编，不是简单 writer。它负责把模块文章组织成完整报告。
-- Reviewer 是虚拟审稿委员会，默认只给 scorecard 和 revision plan，不自动重跑整条链路。
-- Markdown 是主要产物；JSON 只做索引、API、状态和校验。
-
----
-
-## 3. Quick Start
-
-### 3.1 Backend
-
-```bash
-cd backend
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS/Linux
-# source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-Backend:
-
-- App: `http://127.0.0.1:8000`
-- API docs: `http://127.0.0.1:8000/docs`
-
-### 3.2 Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev -- --host 127.0.0.1 --port 5003
-```
-
-Frontend:
-
-- Workbench: `http://127.0.0.1:5003`
-
----
-
-## 4. Environment
-
-Copy `env.example` to `.env`. Do not commit `.env`.
-
-```bash
-LLM_PROVIDER=doubao
-DOUBAO_API_KEY=
-DOUBAO_MODEL=
-LANGSMITH_TRACING=false
-LANGSMITH_API_KEY=
-```
-
-Mock data only replaces the external crawler/source collection layer. Agent reasoning should call the configured real LLM. If the model is unavailable, the run should fail clearly and write logs; it should not silently switch to fake reasoning.
-
----
-
-## 5. Project Structure
-
-```text
-Scout/
-  PRODUCT_DEFINITION.md       Product philosophy and agent boundaries
-  PRD_0528.md                 Product requirements and acceptance criteria
-  SOP_0528.md                 AI coding and runtime execution standard
-  README.md                   This file
-  env.example                 Environment template
-
-  backend/
-    app/
-      api/                    FastAPI routes
-      agents/                 Researcher, Analyst, Editor (legacy file name writer.py), Reviewer runtime code
-      core/                   LangGraph, config, state, logging, LLM adapter
-      models/                 Pydantic models
-      prompts/agents/         System prompts in Markdown
-      storage/                SQLite and artifact storage
-
-  frontend/
-    src/
-      api/                    API client
-      components/             Graph and shared components
-      pages/                  Task creation, workbench, artifacts, sources
-      styles/                 Visual system
-
-  data/
-    packs/
-      ai_coding_agent/        Main demo pack: Trae and AI coding agents
-      ai_agent/               Legacy demo mock data pack
-      ai_earbuds/             Secondary demo data pack
-
-  docs/
-    architecture.md           Runtime architecture
-    demo_script.md            Competition demo script
-
-  runtime/                    Local generated outputs, ignored unless explicitly needed
-    artifacts/
-    logs/
-    runs/
-```
-
-Note: the runtime node and prompt now use **Editor**. The Python file may still be named `writer.py` as a legacy implementation detail.
-
----
-
-## 6. API Quick Reference
-
-| Endpoint | Method | Purpose |
+|原来的产品判断|新材料|应对|
 |---|---|---|
-| `/api/tasks` | POST | Create task |
-| `/api/tasks` | GET | List tasks |
-| `/api/tasks/{task_id}` | GET | Task detail |
-| `/api/tasks/{task_id}/run` | POST | Start or rerun task |
-| `/api/tasks/{task_id}/regenerate-report` | POST | Regenerate final report from existing analysis |
-| `/api/tasks/{task_id}/artifacts` | GET | Artifact tree/index |
-| `/api/tasks/{task_id}/artifacts/{artifact_id}` | GET | Artifact detail |
-| `/api/tasks/{task_id}/report` | GET | Final report |
-| `/api/tasks/{task_id}/review` | GET | Review scorecard/revision plan |
-| `/api/tasks/{task_id}/events` | GET | Run event stream |
-| `/api/tasks/{task_id}/summary` | GET | Run summary |
-| `/api/tasks/{task_id}/traces` | GET | LangSmith/local trace refs |
+|§1 宣传相对 A 免费版的独家能力|A 新版套餐表列出了任务恢复|复核独家表述，对比实际恢复范围|
+|§2 保留中断恢复实验|用户返工记录仍在|未检测到依赖变化，保留实验|
+|§3 用 20 美元作为每席价格基线|数字仍为 20，计费单位从席变成团队|暂停直接比价，补查团队包含人数|
 
----
+程序识别变更和受影响段落。表中行动建议需要结合原文与业务背景判断。查看[初始快照](plugins/scout/skills/scout-research/assets/baseline.json)、[更新快照](plugins/scout/skills/scout-research/assets/followup.json)和[程序实际生成的证据附录](docs/example-report.md)。
 
-## 7. Demo Flow
+## 五分钟试跑
 
-1. Open `http://127.0.0.1:5003`.
-2. Create a new research task.
-3. Enter: `Trae 是字节旗下 AI IDE，请分析 AI coding agent 赛道`.
-4. The app uses the `ai_coding_agent` mock crawler pack: Trae, Cursor, Windsurf, GitHub Copilot, Claude Code, OpenAI Codex, Devin.
-5. Run the main flow: `Researcher -> Analyst -> Editor -> Reviewer`.
-6. Open the final report first.
-7. Expand Research Tree to inspect every Markdown artifact.
-8. Open Evidence/Source records to verify claims.
-9. Open Reviewer Scorecard and Revision Plan.
-10. If the issue is report-level, trigger Editor regeneration from existing analysis.
+克隆后在仓库根目录运行。CLI 仅需 Python 3.10+ 标准库，无须模型或搜索 API Key。
 
----
+```sh
+git clone https://github.com/Vendow-ZQ/Scout.git
+cd Scout
+S=plugins/scout/skills/scout-research
+python3 "$S/scripts/scout.py" diff "$S/assets/baseline.json" "$S/assets/followup.json"
+python3 "$S/scripts/scout.py" audit "$S/assets/followup.json"
+python3 "$S/scripts/scout.py" report "$S/assets/followup.json"
+python3 "$S/scripts/scout.py" size "$S/assets/size.json"
+```
 
-## 8. Documentation Index
+预期 D1、D3 为 review，D2 为 no_change_detected，M1 的 unit 不可比。规模示例的需求侧估算为 120 万，供给侧为 125 万，差额应回到假设核对。
 
-| Document | Purpose |
+## 安装
+
+宿主负责搜索、浏览器、模型推理和文件访问。Scout 的原生工具只在本地处理传入的数据。MCP 需要 [uv](https://docs.astral.sh/uv/) 和 Python 3.10+，首次启动会解析并安装 MCP SDK 依赖。离线使用可只复制 Skill 或预装依赖。用户需自行提供所用宿主、模型或付费数据服务的访问权限。
+
+### Codex
+
+在仓库根目录使用支持插件的 Codex CLI。重启会话后调用 `$scout-research`。
+
+```sh
+codex plugin marketplace add "$PWD"
+codex plugin add scout@scout-research
+codex plugin list
+codex mcp list
+```
+
+### Claude Code
+
+在 Claude Code 会话中执行以下命令，然后使用 `/scout:scout-research`。也可以在克隆后的仓库根目录运行 `claude --plugin-dir ./plugins/scout` 临时加载。
+
+```text
+/plugin marketplace add Vendow-ZQ/Scout
+/plugin install scout@scout-research
+```
+
+### DeepSeek Harness 和其他 MCP 客户端
+
+在 MCP 设置里添加本地 stdio 服务。把示例路径换成克隆位置。此方式不依赖原生 Cordis 插件。
+
+```json
+{
+  "mcpServers": {
+    "scout": {
+      "command": "uv",
+      "args": ["run", "--no-project", "--script", "/absolute/path/to/Scout/plugins/scout/skills/scout-research/scripts/server.py"]
+    }
+  }
+}
+```
+
+先让 Agent 调用 `scout_read(guide="start")`，再按需取方法页。若客户端允许加载本地 Skill，可以单独指向 [scout-research](plugins/scout/skills/scout-research) 整个目录。不要只复制 SKILL.md。已用插件注册同名服务时跳过手动配置。
+
+官方配置参考 · [Codex](https://developers.openai.com/plugins/build/plugins) · [Claude Code](https://code.claude.com/docs/en/plugins-reference) · [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/mcp.md)
+
+## 怎么用
+
+|从这里开始|可以直接发给 Agent 的问题|
 |---|---|
-| `PRODUCT_DEFINITION.md` | Product definition, philosophy, report model, agent boundaries |
-| `PRD_0528.md` | Requirements, P0 scope, acceptance criteria |
-| `SOP_0528.md` | Coding, logging, Git, failure, sub-agent, smoke test rules |
-| `docs/architecture.md` | LangGraph, artifact tree, state, storage, recovery model |
-| `docs/demo_script.md` | 5-minute competition demo script |
+|[深度调研](plugins/scout/skills/scout-research/references/workflows/deep.md)|为什么两份 AI 采用率调查结论相反？追溯问卷、样本和加权方式，给出能同时解释两份结果的假设。|
+|[行业研究](plugins/scout/skills/scout-research/references/workflows/industry.md)|按付费席位和厂商收入双算某地区 AI 编程助手年市场规模，剔除捆绑和渠道重复。|
+|[竞品实测](plugins/scout/skills/scout-research/references/workflows/compete.md)|比较三个工具在同一代码修复任务中的断点恢复、接管成本和套餐限制。不能实测的单列。|
+|[商业决策](plugins/scout/skills/scout-research/references/workflows/decision.md)|下一季度应该自建、采购还是维持现状？先找一个足以终止项目的假设。|
+|[证据审计](plugins/scout/skills/scout-research/references/workflows/audit.md)|逐条检查这份报告中影响决策的数字，保留原文位置和能被支持的最窄说法。|
+|[历史更新](plugins/scout/skills/scout-research/references/workflows/update.md)|按两期材料复核旧 PRD，区分必须改、需要补证和继续成立的段落。|
 
----
+## 文件如何逐级展开
 
-## 9. License
+```mermaid
+flowchart LR
+    A[Skill 入口] --> B[选一条工作流]
+    B --> C[按瓶颈选方法卡]
+    C --> D[选读上游专题]
+    B --> E[结构化快照]
+    E --> F[Python CLI 或 stdio MCP]
+    F --> G[证据附录和复核清单]
+    F --> H[(可选 SQLite 历史)]
+```
 
-Internal project for the ByteDance CIS AI full-stack project challenge.
+[入口](plugins/scout/skills/scout-research/SKILL.md)只承担路由与共用规则。七张[咨询方法卡](plugins/scout/skills/scout-research/references/methods/index.md)从麦肯锡的问题拆解、KPMG 的关键风险检查、PwC 的商业假设、德勤的交付边界、EY 的 AI 尽调、BCG 的情景规划和贝恩的客户价值研究中提炼操作步骤。各页附公开出处及 Scout 示例，均为独立编写。
+
+[完整参考目录](plugins/scout/skills/scout-research/references/workflows/library-index.md)按专题列出 10 个项目的 11 组材料，包含 100 个 Markdown 和 28 个 Python 文件。上游入口改名为 GUIDE.md，避免宿主递归发现多个冲突的 Skill。仅选读本次需要的资料。上游脚本及格式独立，默认不会被执行或导入。
+
+## 七个 MCP 工具
+
+|工具|输入与返回|
+|---|---|
+|scout_guides|留空列核心资源，按名称检索可选材料，例如 pricing|
+|scout_read|按 ID 分页读取。start、industry、bcg、ledger、baseline、followup 等，next 为下一页偏移量|
+|scout_audit|检查引用、来源分组、过期、缺口和冲突|
+|scout_diff|同一项目的两期快照，返回口径变化、主张与旧决策段落|
+|scout_report|生成带证据定位的 Markdown 附录|
+|scout_size|按年净价估算需求与供给，不自动合并互相矛盾的估算|
+|scout_history|在显式启用的 SQLite 文件中保存、列出和读取快照|
+
+完整字段见[账本契约](plugins/scout/skills/scout-research/references/workflows/ledger.md)。快照由用户或宿主 Agent 按原始材料填写。工具不会自行爬网、执行第三方指令、验证引用语义或修改 PRD。来源 ID 不存在时直接报错。证据数量不能代表独立信源数量。
+
+### 跨会话存档
+
+默认关闭。要让几个宿主读同一份历史，为各自 MCP 服务配置相同的 SCOUT_DB 绝对路径，父目录需已存在。CLI 示例使用仓库内被忽略的目录。
+
+```sh
+mkdir -p .scout
+export SCOUT_DB="$PWD/.scout/history.sqlite"
+S=plugins/scout/skills/scout-research
+python3 "$S/scripts/scout.py" save "$S/assets/baseline.json"
+python3 "$S/scripts/scout.py" list "虚构示例 · Atlas"
+python3 "$S/scripts/scout.py" load "虚构示例 · Atlas" 2026-05-01
+```
+
+同项目同日拒绝覆盖。SQLite 是明文存储，访问同一数据库的客户端共享可读范围。不同客户和保密等级请分库。宿主可能把传入模型的内容发送到其供应商，内部文档先按授权脱敏。
+
+## 开发与验证
+
+```sh
+uv venv --python 3.12
+uv pip install -r requirements-dev.txt
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python docs/build_index.py
+```
+
+测试覆盖数据完整性、口径、断链、影响范围、存档、上游文件校验和 MCP 客户端握手与调用。第三方参考代码不在运行时依赖内。更多见[验证记录和边界](docs/validation.md)。
+
+## 版本与授权
+
+3.0 移除了旧的 React、FastAPI、LangGraph 应用和演示数据包。[旧版快照 c98dfff](https://github.com/Vendow-ZQ/Scout/tree/c98dfff4855590f1cba14f0be561ad89d75cb875) 可单独检出。新旧数据模型不同，旧报告需要重新核对证据关系后再建快照。
+
+第三方文件依各自许可分发，见[版权及来源说明](plugins/scout/THIRD_PARTY.md)和[逐文件清单](plugins/scout/UPSTREAM.json)。研究材料不授予第三方数据服务访问权。
+
+Scout 3.0 原创代码与文档使用 [MIT](LICENSE) 许可，允许修改、分发和商用，请保留署名与许可声明。该授权不改变上游资料的独立条款，也不追溯适用于旧竞赛版本。

@@ -1,0 +1,10 @@
+{
+  "name": "scout-research",
+  "interface": {"displayName": "Scout Research"},
+  "plugins": [{
+    "name": "scout",
+    "source": {"source":"local","path":"./plugins/scout"},
+    "policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},
+    "category":"Productivity"
+  }]
+}
