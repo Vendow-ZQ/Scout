@@ -27,6 +27,10 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     result = await session.call_tool(name,kwargs)
                     self.assertFalse(result.isError,result)
                     return result
+                plan = await call("scout_team",question="AI 行业趋势",budget=12)
+                self.assertEqual(plan.structuredContent["profile"],"ai")
+                audit = await call("scout_coverage",question="AI 行业趋势",budget=12,records=[],spent=12)
+                self.assertEqual(audit.structuredContent["next"],"stop")
                 await call("scout_guides", search="industry")
                 self.assertTrue((await session.call_tool("scout_read",{"guide":"../secret"})).isError)
                 a,b = [json.loads((ROOT/"assets"/f"{key}.json").read_text()) for key in ("baseline","followup")]

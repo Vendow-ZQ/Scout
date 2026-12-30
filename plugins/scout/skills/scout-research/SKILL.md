@@ -1,11 +1,15 @@
 ---
 name: scout-research
-description: "做带来源的深度调研、行业研究、竞品实测与定价对比，审计引用、交叉估算市场规模，复查新证据对历史 PRD 和决策的影响。Use for deep research, market sizing, competitor analysis, evidence audits or refreshing a decision memo."
+description: "为一句话开放研究规划问题、选择信源、调度多 Agent 并核查反证。做带来源的深度调研、行业研究、竞品实测与定价对比，审计引用、交叉估算市场规模，复查新证据对历史 PRD 和决策的影响。Use for deep research, market sizing, competitor analysis, evidence audits or refreshing a decision memo."
 ---
 
 # Scout · 先确定决策，再选择研究动作
 
 按用户语言交付。先从请求、已有报告和获授权资料提取对象、时间点、决策、地区与约束。仅当缺失信息会改变结论且无法合理假设时追问。简单事实查询直接回答。没有联网能力时说明覆盖范围，绝不声称已访问原文。
+
+## 开放研究优先
+
+跨来源行业趋势、年度机会、系统综述或宽泛竞品研究，先读[团队分工](references/workflows/team.md)。使用 scout_team，按计划请求宿主并行委派独立子 Agent，汇总后独立查反证并用 scout_coverage 验收。只能串行时逐分支执行。单点提问或已有材料的定向核实跳过团队流程。
 
 ## 每次先读一个入口
 

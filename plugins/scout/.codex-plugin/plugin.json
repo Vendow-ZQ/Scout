@@ -1,6 +1,6 @@
 {
   "name": "scout",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Deep research, industry and competitor analysis with evidence checks and decision change review.",
   "skills": "./skills/",
   "interface": {

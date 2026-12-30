@@ -6,6 +6,18 @@ Scout 是给产品经理和研究者用的调研插件。第一次研究时，�
 
 [看案例](#一个案例竞品更新后哪几段-prd-要改) · [本地演示](#一分钟试跑) · [安装与平台选择](#安装) · [技术架构](#技术架构)
 
+## 一句话发起跨来源研究
+
+> 调研 2026 年 AI 行业趋势，找出 2027 年业务、产品、Agent、LLM、Infra 五层的预测与机会。
+
+Scout 3.3 会为这类问题分别安排企业采购、学术实测、模型团队、开发者社区与资金基础设施调研。第一批研究员交回原文定位和数据期，再由独立分支找反例。你能查看哪些判断缺少第二种来源、哪一层没找到反证，以及各分支花了多少联网预算。
+
+[查看团队模式与预算设置](docs/team.md) · [五组实测结果](docs/team-eval.md)
+
+在这次 AI 行业调研中，新版串行和并行均覆盖了五类来源。并行快了约 18 秒，总 Token 多用 25%。团队模式适合需要独立查反例、保留取证记录的任务。
+
+支持宿主委派，也可通过 Codex 或 DeepSeek Harness 命令行运行。并行会启动多个模型会话，消耗账号额度。默认 3 路并发、48 次联网批次。纯文档版只能引导宿主执行。证据匹配只检查结构，关键结论仍需对照原文。
+
 ## 一个案例：竞品更新后，哪几段 PRD 要改？
 
 > 上个月，我们准备把任务恢复当作独家卖点。今天 A 更新了套餐页。请帮我复核上期 PRD，顺便看能否宣传“我们更便宜”。
@@ -72,7 +84,7 @@ python3 "$S/scripts/scout.py" diff "$S/assets/baseline.json" "$S/assets/followup
 
 ### 十个平台怎么选
 
-从仓库根目录运行下列命令。**完整 Skill** 包含全部参考库与 Python CLI；**轻量包**保留六条流程、七张方法卡和 Markdown 表格，通过宿主研究和人工复核，不含上游脚本、Python、MCP 或 SQLite。Claude 指 Claude Code，Pi 指 Pi Coding Agent。
+从仓库根目录运行下列命令。**完整 Skill** 包含全部参考库与 Python CLI；**轻量包**保留七条流程、七张方法卡和 Markdown 表格，通过宿主研究和人工复核，不含上游脚本、Python、MCP 或 SQLite。Claude 指 Claude Code，Pi 指 Pi Coding Agent。
 
 |宿主|交付路径|验证范围|
 |---|---|---|
@@ -190,10 +202,12 @@ flowchart LR
 
 [完整参考目录](plugins/scout/skills/scout-research/references/workflows/library-index.md)按专题列出 10 个项目的 11 组材料，包含 100 个 Markdown 和 28 个 Python 文件。上游入口改名为 GUIDE.md，避免宿主递归发现多个冲突的 Skill。仅选读本次需要的资料。上游脚本及格式独立，默认不会被执行或导入。
 
-### 九个 MCP 工具
+### 十一个 MCP 工具
 
 |工具|输入与返回|
 |---|---|
+|scout_team|输入一句话、联网预算和并发上限，生成问题、分工和反证任务|
+|scout_coverage|合并证据记录，输出分支覆盖矩阵、缺少反证的主题和剩余额度|
 |scout_guides|留空列核心资源，按名称检索可选材料，例如 pricing|
 |scout_read|按 ID 分页读取。start、industry、bcg、ledger、baseline、followup 等，next 为下一页偏移量|
 |scout_plan|给定快照和可选的上期数据，生成待核查问题、行动和决策影响，无需数据库|
