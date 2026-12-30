@@ -39,4 +39,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 await call("scout_history",action="save",project=a["project"],snapshot=a)
                 r = await call("scout_history",action="load",project=a["project"],as_of=a["as_of"])
                 self.assertEqual(r.structuredContent["result"],a)
+                await call("scout_plan",snapshot=b,previous=a)
+                await call("scout_work",project=a["project"],action="start",as_of=b["as_of"])
+                r = await call("scout_work",project=a["project"],action="record",as_of=b["as_of"],
+                               revision=1,changes={"claims":[{"id":"C4","text":"new"}]})
+                self.assertIn("C4", r.structuredContent["audit"]["review"])
                 self.assertFalse(available,available)

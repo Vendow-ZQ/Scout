@@ -62,6 +62,8 @@ def index(snapshot):
                 string(row, field)
             items[key] = row
     for key, s in tables["sources"].items():
+        if "content" in s:
+            string(s, "content")
         require(day(s["observed"]) <= today, f"{key}: source from the future")
     for key, ev in tables["evidence"].items():
         require(ev["source"] in tables["sources"], f"{key}: unknown source {ev['source']}")
@@ -69,6 +71,10 @@ def index(snapshot):
         number(m.get("value"))
         require(m["evidence"] in tables["evidence"], f"{key}: unknown metric evidence")
     for key, claim in tables["claims"].items():
+        minimum = claim.get("min_origins", 1)
+        require(type(minimum) is int and minimum > 0, f"{key}: invalid min_origins")
+        if "question" in claim:
+            string(claim, "question")
         if "expires" in claim:
             day(claim["expires"])
         links(claim, "support", tables["evidence"])
@@ -90,20 +96,45 @@ def links(row, name, target):
     return values
 
 
+def evidence_key(tables, key):
+    """A refresh of the same excerpt at the same location isn't new evidence."""
+    ev = tables["evidence"][key]
+    src = tables["sources"][ev["source"]]
+    return (src["origin"], src["location"], ev["locator"], " ".join(ev["excerpt"].split()))
+
+
 def audit(snapshot):
     """Classify supplied relations. Never infer that a quote entails a claim."""
     t = index(snapshot)
     states = {}
     locations = Counter(s["location"] for s in t["sources"].values())
+    quotes = {}
+    for eid, ev in t["evidence"].items():
+        content = t["sources"][ev["source"]].get("content")
+        quotes[eid] = ("unchecked" if content is None else
+                       "matched" if " ".join(ev["excerpt"].split()) in " ".join(content.split()) else "mismatch")
     for key, c in t["claims"].items():
         yes, no = c.get("support", []), c.get("refute", [])
         state = ("conflict" if yes and no else "support_recorded" if yes else
                  "refutation_recorded" if no else "gap")
         origins = {t["sources"][t["evidence"][e]["source"]]["origin"] for e in yes}
         stale = "expires" in c and day(c["expires"]) < day(snapshot["as_of"])
-        states[key] = dict(state=state, expired=stale, supporting_origins=sorted(origins))
-    review = [k for k, x in states.items() if x["expired"] or x["state"] != "support_recorded"]
-    return {"claims": states, "review": review, "source_rows": len(t["sources"]),
+        ids = yes + no + [t["metrics"][m]["evidence"] for m in c.get("metrics", [])]
+        flags = []
+        if state != "support_recorded":
+            flags.append(state)
+        if stale:
+            flags.append("expired")
+        if yes and len(origins) < c.get("min_origins", 1):
+            flags.append("insufficient_origins")
+        if any(quotes[i] == "mismatch" for i in ids):
+            flags.append("quote_mismatch")
+        if len(yes) > len(origins):
+            flags.append("shared_origin")
+        states[key] = dict(state=state, expired=stale, supporting_origins=sorted(origins), flags=flags,
+                           unchecked=sorted({i for i in ids if quotes[i] == "unchecked"}))
+    review = [k for k, x in states.items() if x["flags"]]
+    return {"claims": states, "quotes": quotes, "review": review, "source_rows": len(t["sources"]),
             "distinct_locations": len(locations),
             "repeated_locations": sorted(k for k, n in locations.items() if n > 1),
             "linked_claims": sum(s["state"] != "gap" for s in states.values()),
@@ -126,7 +157,7 @@ def diff(before, after):
             changed[key] = {"kind": "not_comparable", "fields": fields}
         elif old["value"] != new["value"]:
             changed[key] = {"kind": "value", "before": old["value"], "after": new["value"]}
-        elif old["evidence"] != new["evidence"]:
+        elif evidence_key(left, old["evidence"]) != evidence_key(right, new["evidence"]):
             changed[key] = {"kind": "evidence_changed"}
     for key in right["metrics"].keys() - left["metrics"].keys():
         changed[key] = {"kind": "new_observation"}
@@ -144,7 +175,10 @@ def diff(before, after):
         if old["text"] != new["text"]:
             reasons.append("statement_changed")
         for field in ("support", "refute", "metrics"):
-            if set(old.get(field, [])) != set(new.get(field, [])):
+            def identities(t, claim):
+                values = claim.get(field, [])
+                return set(values) if field == "metrics" else {evidence_key(t, v) for v in values}
+            if identities(left, old) != identities(right, new):
                 reasons.append(field + "_changed")
         if a["claims"][key]["expired"] != b["claims"][key]["expired"]:
             reasons.append("freshness_changed")
@@ -186,6 +220,10 @@ def report(snapshot):
     for k, c in t["claims"].items():
         s = checked["claims"][k]
         lines += ["", f"### {k} · {c['text']}", s["state"] + (" · 已过复核期" if s["expired"] else "")]
+        if s["flags"]:
+            lines.append("- 待核查原因：" + ", ".join(s["flags"]))
+        if s["unchecked"]:
+            lines.append("- 未提供原文供匹配：" + ", ".join(s["unchecked"]))
         for side in ("support", "refute"):
             for eid in c.get(side, []):
                 e = t["evidence"][eid]
@@ -208,6 +246,10 @@ def archive(action, project, as_of=None, snapshot=None):
     with sqlite3.connect(filename) as db:
         db.execute("CREATE TABLE IF NOT EXISTS history(project TEXT, as_of TEXT, body TEXT, PRIMARY KEY(project,as_of))")
         if action == "save":
+            db.execute("BEGIN IMMEDIATE")
+            exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='drafts'").fetchone()
+            if exists and db.execute("SELECT 1 FROM drafts WHERE project=?", (project,)).fetchone():
+                raise ValueError("Finish the active draft before saving history")
             index(snapshot)
             require(project == snapshot["project"], "Project mismatch")
             db.execute("INSERT INTO history VALUES(?,?,?)", (project, snapshot["as_of"], json.dumps(snapshot)))
@@ -223,7 +265,7 @@ def archive(action, project, as_of=None, snapshot=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="op", required=True)
-    for op in ("audit", "diff", "report", "size", "save"):
+    for op in ("audit", "diff", "report", "size", "save", "work", "plan"):
         sub = commands.add_parser(op)
         sub.add_argument("input", type=Path)
         if op == "diff":
@@ -238,7 +280,10 @@ def main():
         result = archive(args.op, args.project, getattr(args, "as_of", None))
     else:
         data = json.loads(args.input.read_text(encoding="utf-8"))
-        if args.op == "diff":
+        if args.op in ("work", "plan"):
+            import research
+            result = research.work(**data) if args.op == "work" else research.plan(data)
+        elif args.op == "diff":
             result = diff(data, json.loads(args.next.read_text(encoding="utf-8")))
         elif args.op == "size":
             result = size_market(**data)

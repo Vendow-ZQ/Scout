@@ -11,14 +11,19 @@
 
 ### C1 · 竞品 A 免费版不支持任务恢复
 refutation_recorded
+- 待核查原因：refutation_recorded
+- 未提供原文供匹配：E4
 - refute [E4] 免费版已支持任务恢复。 — https://example.org/S3 · 新版套餐表行1 (2026-06-01)
 
 ### C2 · 观察到任务中断造成返工
 support_recorded
+- 未提供原文供匹配：E2
 - support [E2] 受访者因中断重做任务。 — https://example.org/S2 · 体验记录4 (2026-04-25)
 
 ### C3 · 专业版可作为单席价格基线
 gap
+- 待核查原因：gap
+- 未提供原文供匹配：E5
 - M1 = 20 · 标价 / 专业版 / USD/团队/月 / US / 月付 [E5]
   - 专业版每团队每月20美元。 — https://example.org/S3 · 新版套餐表行2 (2026-06-01)
 

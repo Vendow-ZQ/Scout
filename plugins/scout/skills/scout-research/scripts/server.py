@@ -6,6 +6,7 @@
 from typing import Literal
 from mcp.server.fastmcp import FastMCP
 import scout
+import research
 
 server = FastMCP("Scout")
 GUIDES = {"start": scout.ROOT / "SKILL.md"}
@@ -66,6 +67,21 @@ def scout_history(project: str, action: Literal["list", "load", "save"] = "list"
                   as_of: str | None = None, snapshot: dict | None = None) -> dict[str, object]:
     """Optional SCOUT_DB archive. Save only on user request. List dates or load a dated snapshot."""
     return {"result": scout.archive(action, project, as_of, snapshot)}
+
+
+@server.tool()
+def scout_plan(snapshot: dict, previous: dict | None = None) -> dict[str, object]:
+    """Rank evidence work by decision impact, flags and previous snapshot changes. No writes."""
+    return research.plan(snapshot, previous)
+
+
+@server.tool()
+def scout_work(project: str, action: Literal["start","resume","record","finish","search"] = "resume",
+               as_of: str | None = None, revision: int | None = None,
+               changes: dict | None = None, query: str | None = None) -> dict[str, object]:
+    """Use SCOUT_DB with user consent. Read guide cycle. Start with claims, record observations,
+    resume the queue, finish to archive, or search archived rows. Writes require current date and revision after start."""
+    return research.work(project, action, as_of, revision, changes, query)
 
 
 if __name__ == "__main__":
